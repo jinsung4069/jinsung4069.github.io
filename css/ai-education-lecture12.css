@@ -1,0 +1,50 @@
+/* Lecture 12: activities. Reuses the Chapter 5 activity sheet styles. */
+[data-chapter="lecture12"] .ce-lab{padding:0}
+[data-chapter="lecture12"] .ce-lab::before{display:none}
+.l12 h3{margin-top:22px}
+.l12 .ch5-panel h3{margin-top:0}
+.l12 button[aria-pressed=true]:disabled{opacity:1}
+.l12-split{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+.l12-venn{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.l12-venn circle,.l12-venn ellipse{stroke-width:2}
+.l12-venn .tk{fill:#3e5dae2e;stroke:#3e5dae}
+.l12-venn .pk{fill:#f28c282e;stroke:#e07a16}
+.l12-venn .ck{fill:#5ba58a2e;stroke:#3f8a6f}
+.l12-venn .xk{fill:#f7f9fd;stroke:#8296b5;stroke-dasharray:7 6}
+.l12-spot text{font:800 17px Freesentation,sans-serif;fill:#18345b;text-anchor:middle;paint-order:stroke;stroke:#ffffffcc;stroke-width:4px}
+.l12-spot circle{fill:#f28c28;stroke:#fff;stroke-width:3;transition:r .25s}
+.l12-spot.on text{fill:#fff;stroke:none}
+.l12-spot.bad circle{fill:#8296b5}
+.l12-spot.bad text{fill:#fff;stroke:none}
+.l12-card{font-size:22px;font-weight:800;line-height:1.45;margin:6px 0 14px!important}
+.l12-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.l12-chips button{min-width:72px;white-space:nowrap}
+.l12-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.l12-options{display:grid;gap:8px}
+.l12-options button{text-align:left;line-height:1.45}
+.l12-notes{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}
+.l12-notes dt{font-weight:800;color:#31578e}
+.l12-notes dd{margin:0}
+.l12-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.l12-cases .l12-card{font-size:19px}
+.l12-tag{display:inline-block;font-size:15px!important;font-weight:700;background:#e5edfb;border-radius:999px;padding:2px 12px;margin:0 0 4px!important;color:#31578e}
+.l12-outline dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;font-size:17px}
+.l12-outline dt{font-weight:800;color:#31578e}
+.l12-outline dd{margin:0;white-space:pre-line}
+.l12-file{display:inline-grid!important;gap:6px;flex:none!important}
+.l12-form textarea{min-width:220px}
+.l12-form td:nth-child(2),.l12-scale td:nth-child(2){color:#36557c}
+.l12-likert{display:flex;gap:6px}
+.l12-likert button{min-width:44px;padding:8px 0}
+.l12 .ch5-panel{min-width:0}
+.l12-file input{max-width:100%}
+@media(max-width:900px){.l12-split,.l12-tools,.l12-cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.ch5-sheet table.l12-scale,.ch5-sheet table.l12-form{min-width:0}
+.l12-scale,.l12-scale tbody,.l12-form,.l12-form tbody{display:block}
+.l12-scale thead,.l12-form thead{display:none}
+.l12-scale tr,.l12-form tr{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid #d5e0ef}
+.l12-scale th,.l12-scale td,.l12-form th,.l12-form td{display:block;border:0;padding:0;text-align:left;background:none}
+.l12-form textarea{min-width:0}
+}
+@media(max-width:700px){.l12-card{font-size:19px}.l12-chips button{min-width:64px;padding:8px 10px}.l12-likert button{min-width:38px}}
