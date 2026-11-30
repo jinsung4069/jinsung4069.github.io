@@ -1,0 +1,50 @@
+/* Lecture 13: activities. Reuses the Chapter 5 activity sheet styles. */
+[data-chapter="lecture13"] .ce-lab{padding:0}
+[data-chapter="lecture13"] .ce-lab::before{display:none}
+.l13 h3{margin-top:22px}
+.l13 .ch5-panel h3{margin-top:0}
+.l13 button[aria-pressed=true]:disabled{opacity:1}
+.l13-split{align-items:start}
+.l13-pool{display:grid;gap:10px}
+.l13-pool button{text-align:left;font-size:19px}
+.l13-seq{margin:0;padding-left:1.6em;display:grid;gap:10px;font-size:19px}
+.l13-seq li{padding:2px 0}
+.l13-seq li button{width:100%;text-align:left;font-size:19px}
+.l13-seq li.ok button{border-color:#25836e;background:#dff3ea;color:#0d4a39;opacity:1}
+.l13-seq li.no button{border-color:#ce8530;background:#fff3e2;color:#6b3a07;opacity:1}
+.l13-empty{display:block;border:1px dashed #9fb3cf;border-radius:9px;padding:9px 16px;color:#7d91ad}
+.l13-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.l13-card{font-size:20px;font-weight:800;line-height:1.45;margin:4px 0 12px!important}
+.l13-card span{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;margin-right:10px;border-radius:50%;background:#31578e;color:#fff;font-size:16px;vertical-align:2px}
+.l13-choices{display:flex;flex-wrap:wrap;gap:8px}
+.l13-choices button{white-space:nowrap}
+.l13-wide{display:grid}
+.l13-wide button{white-space:normal;text-align:left}
+.l13-fix{border-left:5px solid #25836e;background:#effaf5;border-radius:0 8px 8px 0;padding:8px 12px}
+.l13-plan{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 12px;font-size:17px}
+.l13-plan dt{font-weight:800;color:#31578e}
+.l13-plan dd{margin:0}
+.l13-tag{display:inline-block;font-size:15px!important;font-weight:700;background:#e5edfb;border-radius:999px;padding:2px 12px;margin:0 0 4px!important;color:#31578e}
+.l13-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.l13-flow .ch5-panel.ok{border-color:#25836e;background:#f1fbf6}
+.l13-flow .ch5-panel.no{border-color:#ce8530;background:#fff8ee}
+.l13-why{font-size:16px;margin:10px 0 0!important;color:#36557c}
+.l13-outline dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;font-size:17px}
+.l13-outline dt{font-weight:800;color:#31578e}
+.l13-outline dd{margin:0;white-space:pre-line}
+.l13-file{display:inline-grid!important;gap:6px;flex:none!important}
+.l13-form textarea{min-width:220px}
+.l13-form td:nth-child(2){color:#36557c}
+.l13 .ch5-result ul{margin:8px 0 0;padding-left:1.2em}
+.l13 .ch5-panel{min-width:0}
+.l13-file input{max-width:100%}
+@media(max-width:900px){.l13-list,.l13-flow,.l13-split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.ch5-sheet table.l13-form,.ch5-sheet table.l13-rubric{min-width:0}
+.l13-form,.l13-form tbody,.l13-rubric,.l13-rubric tbody{display:block}
+.l13-form thead,.l13-rubric thead{display:none}
+.l13-form tr,.l13-rubric tr{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid #d5e0ef}
+.l13-form th,.l13-form td,.l13-rubric th,.l13-rubric td{display:block;border:0;padding:0;text-align:left;background:none}
+.l13-form textarea{min-width:0}
+}
+@media(max-width:700px){.l13-card{font-size:18px}.l13-choices button{padding:8px 12px}}
