@@ -36,6 +36,8 @@ PICTURE_MAX = 2400
 DECKS = [
     ('week11', 11, '지도학습의 이해 및 실습, 의사결정트리',
      '지도학습의 개념, 의사결정트리의 원리, Orange3와 파이썬으로 하는 펭귄 분류, 자장면 가격 예측, 언플러그드 활동과 연결'),
+    ('week13', 13, '비지도학습의 이해와 언플러그드 활동',
+     '레이블 없는 데이터 묶기, 가까운 것끼리 모여라 활동, k-평균과 DBSCAN, 협업 필터링과 추천 시스템'),
 ]
 # A personal mobile number is never published. Office numbers and e-mail addresses stay.
 MOBILE = re.compile(r'01[016789]-?\d{3,4}-?\d{4}')
