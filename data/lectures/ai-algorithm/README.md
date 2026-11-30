@@ -5,6 +5,7 @@
 | 강의 | 주차 | 슬라이드 | 원본 SHA256 |
 | --- | --- | --- | --- |
 | 지도학습의 이해 및 실습, 의사결정트리 | 11 | 61 | `week11.json`의 `sourceSha256` |
+| 비지도학습의 이해와 언플러그드 활동 | 13 | 60 | `week13.json`의 `sourceSha256` |
 
 ## 변환 방식
 
@@ -14,4 +15,4 @@
 
     python scripts/sync_ai_algorithm_linux.py --source <PPTX> --deck week11 --work-dir <임시 폴더>
 
-새 강의를 추가할 때는 스크립트의 `DECKS`에 한 줄을 넣고 명령을 실행한다. 이어서 `lectures/ai-algorithm/index.html`에 카드를, `sitemap.xml`에 주소를 추가한다.
+새 강의를 추가할 때는 스크립트의 `DECKS`에 한 줄을 넣고 명령을 실행한 뒤 `--pages-only`로 앞 강의의 다음 강의 링크까지 다시 만든다. 이어서 `lectures/ai-algorithm/index.html`에 카드를 추가한다. 강의 쪽은 잠금과 noindex가 걸려 있어 `sitemap.xml`에 넣지 않는다.
