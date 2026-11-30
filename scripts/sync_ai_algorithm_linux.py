@@ -29,7 +29,7 @@ COURSE_TITLE = 'AI알고리즘'
 DATA = ROOT / 'data/lectures' / COURSE
 IMAGES = ROOT / 'images/lectures' / COURSE
 PAGES = ROOT / 'lectures' / COURSE
-VERSION = '20261116a'
+VERSION = '20261201a'
 PICTURE_MAX = 2400
 
 # id, week, title, card summary.
