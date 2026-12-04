@@ -40,7 +40,7 @@ function htmlFiles(folder){return fs.readdirSync(folder,{withFileTypes:true}).fl
      await geometry(`${deck} ${i} at ${width}`);
      const lab=await page.evaluate(()=>document.querySelector('.ce-stage').classList.contains('lab-mode'));
      if(lab&&width===1440)activities++;
-     if(lab&&deck.startsWith('microdegree1/')){
+     if(lab&&/^microdegree[12]\//.test(deck)){
       const size=await page.locator('#ce-lab').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));assert(size>=16,deck+' readable activity text '+i);
       const empty=await page.locator('#ce-lab').innerText();assert(!empty.includes('이 체험을 불러오지 못했습니다'),deck+' missing activity '+i);
      }
@@ -49,7 +49,7 @@ function htmlFiles(folder){return fs.readdirSync(folder,{withFileTypes:true}).fl
    counts.decks++;counts.slides+=n;counts.activities+=activities;console.log('PASS',deck,n,'slides',activities,'activities');
   }
   if(!only){
-   for(const course of ['', 'ai-algorithm/','ai-education/','computer-education2/','microdegree1/','special/']){
+   for(const course of ['', 'ai-algorithm/','ai-education/','computer-education2/','microdegree1/','microdegree2/','special/']){
     await page.goto(base+'/lectures/'+course,{waitUntil:'domcontentloaded'});await page.getByRole('searchbox',{name:'강의 찾기'}).fill('없는검색어_UI_TEST');assert.match(await page.locator('.lecture-catalog-search [role=status]').innerText(),/검색 결과가 없습니다/);
     await page.getByRole('searchbox',{name:'강의 찾기'}).fill('');assert(await page.locator('a.course-entry:visible,a.ce-card:visible').count()>0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));counts.catalogs++;
    }
