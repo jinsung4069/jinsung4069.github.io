@@ -30,9 +30,10 @@ VIEWER_VERSION = '20261022a'  # shared viewer and picture-zoom assets
 SESSION_VERSIONS = {key: '20261113b' for key in ('1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2', '5-1', '5-2', '6-1', '6-2', '7-1', '7-2', '8-1')}
 SESSION_VERSIONS['7-2'] = '20261121a'  # the 2027 curriculum year, the assessment guidance slide, two table rows
 SESSION_VERSIONS['6-2'] = '20261114b'  # the review film after the title slide; two news videos and two more practices
-SESSION_VERSIONS['8-1'] = '20261204a'  # the 짓다 hackathon walkthrough with screenshots, sections renumbered
+SESSION_VERSIONS['8-1'] = '20261205a'  # the satisfaction survey slide at the end and reviewed wording
 
-# id, week, half, title, card summary, source slides left out because they only introduce instructors.
+# id, week, half, title, card summary, source slides left out: slides that only introduce instructors, and the 8-1 graduation film
+# with participant photos, which an image page cannot play anyway.
 SESSIONS = [
     ('1-1', 1, '오전', '개강식 및 오리엔테이션', '연수 안내, AI 기술 동향, AI 교육 정책과 쟁점', [5]),
     ('1-2', 1, '오후', '인공지능의 개념과 발전 Part 1', '인공지능의 정의와 특징, 지능 판단 기준, 발전의 주요 장면', [3, 4, 5, 6, 7, 8]),
@@ -48,7 +49,7 @@ SESSIONS = [
     ('6-2', 6, '오후', '생성형 인공지능 결과 해석과 검증', '생성 원리 다시 보기, 오류의 유형, 근거 확인과 검증 절차', []),
     ('7-1', 7, '오전', '공정성과 편향성 및 책임 있는 활용 Part 2', '개인정보, 저작권, 투명성, 책임 있는 활용 기준, 학급 규칙 만들기', []),
     ('7-2', 7, '오후', '인공지능 활용 교육 프로젝트 설계', 'AI 동향, 문제 정의, 활용안 설계, 수업 사례, 활용안 작성과 점검', []),
-    ('8-1', 8, '오전', '프로젝트 발표 및 종합 평가, 수료식', '짓다로 활용안 만들기, 발표 운영, 동료 검토, 평가와 개선, 과정 성찰과 수료', []),
+    ('8-1', 8, '오전', '프로젝트 발표 및 종합 평가, 수료식', '활용안을 수업 도구로 만들기, 발표 운영, 동료 검토, 평가와 개선, 과정 성찰과 수료', [56]),
 ]
 # Line breaks added in the working copy where a source title runs off its coloured band: (slide, find, replace).
 FIXES = {'4-2': [(4, '품질, 학습', '품질,\v학습')],
@@ -70,8 +71,8 @@ NAME = '(?:' + '|'.join(NAMES) + ')'
 # A paragraph that is only a name, or only an affiliation ending in a department, is removed.
 ONLY_PERSON = re.compile(rf'\(?\s*{NAME}\s*\)?(\s*(교수|강사|박사))?|\S*대학교\s+\S+(학과|교육과|전공)')
 LEFTOVER = re.compile(rf'{NAME}|컴퓨터교육과')
-# Text that keeps a name on purpose: the download address of the 5-2 practice files.
-ALLOWED = {'5-2': ['숏.한국/전인성/5주차실습']}
+# Text that keeps a name on purpose: the download address of the 5-2 practice files and the 8-1 survey address.
+ALLOWED = {'5-2': ['숏.한국/전인성/5주차실습'], '8-1': ['숏.한국/전인성/마이크로디그리만족도']}
 YOUTUBE = re.compile(r'(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})')
 MSO_GROUP, MSO_PICTURE, MSO_LINKED_PICTURE = 6, 13, 11
 

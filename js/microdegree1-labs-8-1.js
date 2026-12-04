@@ -13,7 +13,7 @@
  // A presenter's clock for the 5 + 1 + 2 minute round on the slide before it.
  const STAGES=[{name:'발표 5분',note:'문제, 설계, 시연',sec:300},{name:'확인 질문 1분',note:'사실만 묻고 답하기',sec:60},{name:'피드백 2분',note:'칭찬, 질문, 제안',sec:120}];
  L.add('presentTimer','custom',{
-  hint:'한 사람의 발표 한 차례(예시 8분)를 재는 시계입니다. 단계가 바뀌면 아래 막대가 다음 칸으로 넘어갑니다.',
+  hint:'한 사람의 발표 한 차례(8분)를 재는 시계입니다. 단계가 바뀌면 아래 막대가 다음 칸으로 넘어갑니다.',
   body:`<div class="md-split" style="--split:1.6fr 1fr"><div class="md-panel" style="justify-content:center;gap:1.2em"><div class="s81-clock" id="s81-clock"></div><div class="s81-stages">${STAGES.map((s,i)=>`<div class="s81-stage" data-i="${i}"><b>${s.name}</b><div class="md-meter"><i></i></div></div>`).join('')}</div></div>
    <div class="md-panel"><h3>지금 할 일</h3><ul class="md-list" id="s81-now"></ul><label style="font-size:.9em;margin-top:auto">빠르기 <select id="s81-speed"><option value="1">실제 속도</option><option value="20">20배 빠르게 미리 보기</option></select></label></div></div>`,
   state:()=>({used:0,running:false,speed:1}),
@@ -27,7 +27,7 @@
     ui.all('.s81-stage').forEach((n,i)=>n.dataset.now=String(i===now));
     ui.q('#s81-now').innerHTML=ROLES[now].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');ui.q('#s81-speed').value=st.speed;
     toggle.textContent=st.running?'일시 정지':'시작';toggle.disabled=left===0;
-    ui.say(left===0?'한 차례가 끝났습니다. 발표자는 반영할 의견을 고르고 검토자는 기록지를 전달합니다.':now<STAGES.length?`지금은 ${STAGES[now].name} 단계입니다.`:'',left===0?'good':'');
+    ui.say(left===0?'한 차례가 끝났습니다. 발표자는 반영할 의견을 정하고 검토자는 기록지를 전달합니다.':now<STAGES.length?`지금은 ${STAGES[now].name} 단계입니다.`:'',left===0?'good':'');
    }
    ui.q('#s81-speed').addEventListener('change',e=>{st.speed=Number(e.target.value)});
    const timer=setInterval(()=>{
@@ -44,37 +44,37 @@
   {id:'c',label:'학생이 AI에 질문하는 화면을 1~2분 보여 드립니다',answer:'demo',why:'AI 사용 장면을 1~2분 보여 주는 시연 장면입니다.'},
   {id:'d',label:'AI 결과의 오류는 이 방법으로 확인합니다',answer:'verify',why:'오류 확인 방법을 밝히는 검증 장면입니다.'},
   {id:'e',label:'개인정보와 저작권은 이렇게 점검했습니다',answer:'verify',why:'윤리 점검은 검증 장면에 담습니다.'},
-  {id:'f',label:'평가 계획이 목표와 이어지는지 의견을 듣고 싶습니다',answer:'improve',why:'받고 싶은 피드백 질문을 남기는 개선 장면입니다.'}]});
+  {id:'f',label:'평가 계획이 목표와 이어지는지 의견을 듣고 싶습니다',answer:'improve',why:'받고 싶은 피드백 질문을 제시하는 개선 장면입니다.'}]});
 
  L.add('demoCheck','checklist',{hint:'내 시연을 떠올리며 여섯 항목을 점검합니다. 실행 가능성은 조건을 확인하고 대비했는지로 봅니다.',head:['점검 항목','확인 내용'],scale:['확인함','확인 중','아직'],
   lowest:'발표 전에 먼저 확인할 항목:',allGood:'여섯 항목을 모두 확인했습니다.',items:[
   {label:'접속',question:'발표 장소의 기기와 네트워크로 갤러리 작품이 열린다'},{label:'계정',question:'참여 코드와 입장권이 화면에 보이지 않는다'},
-  {label:'예시 자료',question:'학생 개인정보가 없는 자료이다'},{label:'대체 자료',question:'접속 실패에 대비한 화면 캡처나 녹화가 있다'},
+  {label:'시연 자료',question:'학생 개인정보가 없는 자료이다'},{label:'대체 자료',question:'접속 실패에 대비한 화면 캡처나 녹화가 있다'},
   {label:'시간',question:'시연을 2분 안에 끝낼 수 있다'},{label:'화면',question:'알림, 다른 탭, 개인 파일이 보이지 않는다'}]});
 
  L.add('cqsSort','sort',{hint:'검토자의 말을 <b>칭찬</b>, <b>질문</b>, <b>제안</b>으로 나눕니다.',
   bins:[{id:'c',label:'칭찬',sub:'기준을 충족한 부분'},{id:'q',label:'질문',sub:'설계 의도와 근거'},{id:'s',label:'제안',sub:'바로 적용할 수정 방향 하나'}],cards:[
   {id:'a',label:'평가 증거가 학습 목표의 동사와 바로 이어집니다',answer:'c',why:'활용안의 특정 부분이 기준을 충족했다고 짚는 칭찬입니다.'},
   {id:'b',label:'AI 결과가 틀리면 학생은 어떻게 알아차리나요?',answer:'q',why:'설계의 근거를 묻는 질문입니다.'},
-  {id:'c',label:'따로 남긴 사진으로 확인하는 단계를 넣어 보세요',answer:'s',why:'바로 적용할 수 있는 수정 방향 하나를 말하는 제안입니다.'},
+  {id:'c',label:'따로 저장한 사진으로 확인하는 단계를 넣어 보세요',answer:'s',why:'바로 적용할 수 있는 수정 방향 하나를 말하는 제안입니다.'},
   {id:'d',label:'문제 정의에 학년과 상황이 분명히 드러납니다',answer:'c',why:'문제 정의 기준을 충족한 부분을 가리키는 칭찬입니다.'},
   {id:'e',label:'이 도구를 학생 계정으로 쓸 수 있는지 확인하셨나요?',answer:'q',why:'이용 조건이라는 근거를 묻는 질문입니다.'},
   {id:'f',label:'검증 단계에 누가 확인하는지 한 줄을 더해 보세요',answer:'s',why:'고칠 위치와 방향을 하나로 좁힌 제안입니다.'}]});
 
  L.add('tuningOrder','order',{hint:'튜닝 프로토콜의 일곱 단계를 진행 순서대로 놓아 봅니다.',columns:4,seed:9,from:'시작',to:'끝',items:[
   {key:'1단계',label:'소개',sub:'목표와 규칙 안내'},{key:'2단계',label:'발표',sub:'발표자만 말함'},{key:'3단계',label:'확인 질문',sub:'사실 확인만'},{key:'4단계',label:'생각 정리',sub:'조용히 메모'},
-  {key:'5단계',label:'피드백',sub:'발표자는 듣고 기록'},{key:'6단계',label:'발표자 성찰',sub:'의견을 골라 응답'},{key:'7단계',label:'마무리',sub:'과정 돌아보기'}]});
+  {key:'5단계',label:'피드백',sub:'발표자는 듣고 기록'},{key:'6단계',label:'발표자 성찰',sub:'반영할 의견에 응답'},{key:'7단계',label:'마무리',sub:'과정 돌아보기'}]});
 
- L.add('feedbackSort','sort',{soft:true,hint:'기록지에 적힌 말입니다. 발표자가 <b>어느 부분을 어떻게 고칠지</b> 알 수 있는 말을 골라 나눕니다.',
+ L.add('feedbackSort','sort',{soft:true,hint:'기록지에 적힌 말입니다. 발표자가 <b>어느 부분을 어떻게 고칠지</b> 알 수 있는지에 따라 나눕니다.',
   bins:[{id:'good',label:'도움이 되는 말',sub:'부분과 기준을 가리킴'},{id:'weak',label:'덜 도움이 되는 말',sub:'고칠 곳을 알 수 없음'}],cards:[
   {id:'a',label:'재미있는 수업이네요',answer:'weak',why:'어느 부분이 어떤 기준을 충족했는지 알 수 없습니다.'},
   {id:'b',label:'3단계에서 비교 기준이 표로 제시되어 좋습니다',answer:'good',why:'위치(3단계)와 좋은 이유를 함께 짚었습니다.'},
   {id:'c',label:'AI가 틀릴 수도 있을 것 같아요',answer:'weak',why:'걱정은 맞지만 어디를 고칠지 드러나지 않습니다.'},
-  {id:'d',label:'따로 남긴 사진이 없으면 오류를 어떻게 확인하나요?',answer:'good',why:'같은 걱정을 수정 가능한 질문으로 바꾸었습니다.'},
+  {id:'d',label:'따로 저장한 사진이 없으면 오류를 어떻게 확인하나요?',answer:'good',why:'같은 걱정을 수정 가능한 질문으로 바꾸었습니다.'},
   {id:'e',label:'전체적으로 조금 더 보완하면 좋겠습니다',answer:'weak',why:'보완할 부분과 방향이 없습니다.'},
   {id:'f',label:'평가 계획에 확인 시점을 한 줄 넣어 보세요',answer:'good',why:'고칠 위치와 방향을 하나로 좁혔습니다.'}]});
 
- L.add('triage','sort',{soft:true,hint:'받은 의견을 세 묶음으로 나눕니다. 루브릭 기준과 연결된 의견부터 반영합니다.',
+ L.add('triage','sort',{soft:true,hint:'받은 의견을 반영할 정도에 따라 나눕니다. 루브릭 기준과 연결된 의견부터 반영합니다.',
   bins:[{id:'now',label:'바로 반영',sub:'기준과 연결되고 수정이 간단'},{id:'later',label:'검토 후 반영',sub:'조건 확인이나 추가 자료 필요'},{id:'keep',label:'반영하지 않음',sub:'이유를 적고 보관'}],cards:[
   {id:'a',label:'검증 단계에 누가 확인하는지 적어 주세요',answer:'now',why:'결과 검증 기준과 연결되고 한 줄로 고칠 수 있습니다.'},
   {id:'b',label:'학습 목표와 평가 기준의 동사를 같은 말로 맞춰 주세요',answer:'now',why:'기준과 연결되고 수정이 간단합니다.'},
@@ -107,8 +107,8 @@
    draw();
   }});
 
- L.add('reflectPick','pick',{hint:'여섯 단계 가운데 이 과정에서 내 판단이 가장 크게 달라진 단계 하나를 골라 봅니다.',reasonLabel:'무엇이 달라졌는지 한 문장으로 적어 봅니다.',after:'골랐습니다. 다음 장에서 다음 학기의 적용 계획으로 이어 갑니다.',options:[
-  {id:'concept',label:'개념',sub:'학생에게 AI를 한 문장으로 어떻게 설명하는가'},{id:'principle',label:'원리',sub:'데이터와 학습 방식이 결과를 어떻게 바꾸는가'},
-  {id:'use',label:'활용',sub:'도구를 고를 때 무엇을 먼저 보았는가'},{id:'verify',label:'검증',sub:'AI 결과를 믿기 전에 무엇을 확인하는가'},
-  {id:'ethics',label:'윤리',sub:'누구에게 어떤 위험이 생길 수 있는가'},{id:'apply',label:'적용',sub:'다음 학기에 실제로 적용할 한 차시는 무엇인가'}]});
+ L.add('reflectPick','pick',{hint:'여섯 단계 가운데 이 과정에서 내 판단이 가장 크게 달라진 단계를 선택합니다.',reasonLabel:'무엇이 달라졌는지 한 문장으로 적어 봅니다.',after:'선택했습니다. 다음 장에서 다음 학기의 적용 계획으로 이어 갑니다.',options:[
+  {id:'concept',label:'개념',sub:'학생에게 AI를 한 문장으로 어떻게 설명할지'},{id:'principle',label:'원리',sub:'데이터와 학습 방식이 결과를 어떻게 바꾸는지'},
+  {id:'use',label:'활용',sub:'도구를 고를 때 무엇을 먼저 보았는지'},{id:'verify',label:'검증',sub:'AI 결과를 믿기 전에 무엇을 확인하는지'},
+  {id:'ethics',label:'윤리',sub:'누구에게 어떤 위험이 생길 수 있는지'},{id:'apply',label:'적용',sub:'다음 학기에 실제로 적용할 차시'}]});
 })();
