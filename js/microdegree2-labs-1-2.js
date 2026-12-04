@@ -11,30 +11,6 @@
   {left:'2주차',right:'교과융합 단원 구상안과 평가 루브릭'},{left:'3~7주차',right:'교과별 차시 설계'},
   {left:'7주차까지',right:'3~5차시 프로젝트 수업안'},{left:'8주차',right:'마이크로티칭, 합반 발표와 프로젝트 포트폴리오'}]});
 
- L.add('c2PassCalc','custom',{
-  hint:'출석 시간과 영역별 점수를 바꾸어 이수 기준을 모두 충족하는지 확인합니다.',
-  body:`<div class="md-split" style="--split:1.25fr 1fr"><div class="md-panel"><h3>내 점수 넣어 보기</h3>
-   <label class="md-slider">출석 시간<input type="range" data-k="hours" min="0" max="45" step="1"><output></output></label>
-   <label class="md-slider">과제 및 산출물<input type="range" data-k="task" min="0" max="30" step="1"><output></output></label>
-   <label class="md-slider">프로젝트 평가<input type="range" data-k="project" min="0" max="40" step="1"><output></output></label>
-   <label class="md-slider">참여<input type="range" data-k="join" min="0" max="10" step="1"><output></output></label>
-   <p style="font-size:.78em;color:#52607f">출석 점수 20점은 출석 시간에 비례합니다. 실제 산정 방식은 운영 안내를 따릅니다.</p></div>
-   <div class="md-panel"><h3>이수 기준 확인</h3><ul class="md-list"><li><span>출석률 80% 이상(36시간)</span><b id="pc-rate"></b></li><li><span>총점 60% 이상</span><b id="pc-total"></b></li></ul>
-   <div class="md-meter" aria-hidden="true"><i id="pc-bar"></i></div><p id="pc-note" style="font-size:.85em"></p><p class="md-verdict" id="pc-verdict"></p></div></div>`,
-  state:()=>({hours:45,task:24,project:30,join:8}),
-  render(ui,st,reset){
-   ui.action('처음 값으로',reset);
-   const draw=()=>{
-    ui.all('.md-slider input').forEach(input=>{input.value=st[input.dataset.k];input.nextElementSibling.textContent=st[input.dataset.k]+(input.dataset.k==='hours'?'시간':'점')});
-    const rate=st.hours/45*100,attend=Math.round(st.hours/45*200)/10,total=Math.round((attend+st.task+st.project+st.join)*10)/10,okRate=st.hours>=36,okTotal=total>=60;
-    ui.q('#pc-rate').textContent=`${rate.toFixed(1)}% ${okRate?'충족':'미달'}`;ui.q('#pc-total').textContent=`${total}점 ${okTotal?'충족':'미달'}`;
-    ui.q('#pc-bar').style.width=total+'%';ui.q('#pc-note').textContent=`출석 ${attend} + 과제 ${st.task} + 프로젝트 ${st.project} + 참여 ${st.join} = ${total}점`;
-    const v=ui.q('#pc-verdict');v.textContent=okRate&&okTotal?'이수':'미이수';v.dataset.tone=okRate&&okTotal?'good':'bad';
-    ui.say(okRate&&okTotal?'이수 기준을 모두 충족했습니다.':!okRate?`출석이 ${36-st.hours}시간 모자랍니다. 결석할 수 있는 시간은 9시간까지입니다.`:`총점이 ${Math.round((60-total)*10)/10}점 모자랍니다.`,okRate&&okTotal?'good':'bad');
-   };
-   ui.body.addEventListener('input',e=>{if(e.target.dataset.k){st[e.target.dataset.k]=Number(e.target.value);draw()}});draw();
-  }});
-
  L.add('c2TrendPick','pick',{hint:'설명을 듣기 전에 직관으로 선택합니다. 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술은 무엇일까요?',options:TRENDS,
   after:'선택을 기록했습니다. Part 2 마지막 장에서 다시 확인합니다.'});
 
