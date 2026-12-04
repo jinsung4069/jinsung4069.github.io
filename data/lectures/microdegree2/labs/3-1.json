@@ -1,11 +1,11 @@
 [
  {"after": 5, "labId": "c3StepOrder", "title": "개발 열 단계, 순서 맞히기", "text": ["문제 정의부터 배포와 검증까지 순서대로 놓기"]},
- {"after": 10, "labId": "c3FeatureSort", "title": "핵심 기능과 보조 기능 고르기", "text": ["핵심 기능, 보조 기능, 넣지 않는 기능으로 나누기"]},
+ {"after": 10, "labId": "c3FeatureSort", "title": "핵심 기능과 보조 기능 나누기", "text": ["핵심 기능, 보조 기능, 넣지 않는 기능으로 나누기"]},
  {"after": 12, "labId": "c3IpoSort", "title": "입력, 처리, 출력 나누기", "text": ["퀴즈가 하는 일을 입력, 처리, 출력으로 나누기"]},
  {"after": 16, "labId": "c3ColumnSort", "title": "저장할 정보와 저장하지 않을 정보", "text": ["응답 시각, 문항 응답, 맞은 문항 수, 이름, 전화번호 나누기"]},
  {"after": 27, "labId": "c3DeployQuiz", "title": "오류 대처와 배포 확인 퀴즈", "text": ["오류 메시지, 수정 요청 문장, 실행 계정, 새 버전 배포, 응답 확인 문제"]},
  {"after": 32, "labId": "c3ToolSort", "title": "도구별 특징 나누기", "text": ["Canva AI, Google AI Studio, Gemini Canvas의 공유 방법, 유의할 점, 어울리는 경우 나누기"]},
  {"after": 35, "labId": "c3PromptBuild", "title": "내 단원의 빠른 실습 프롬프트 만들기", "text": ["학교급, 학년, 단원, 학습 내용을 넣어 프롬프트를 만들고 복사하기"]},
- {"after": 45, "labId": "c3ResultSort", "title": "작동하는 결과와 수업에 써도 되는 결과 나누기", "text": ["그저 작동하는 결과와 교육적으로 써도 되는 결과의 기준 나누기"]},
+ {"after": 45, "labId": "c3ResultSort", "title": "작동하는 결과와 수업에 써도 되는 결과 나누기", "text": ["그저 작동하는 결과와 수업에 써도 되는 결과의 기준 나누기"]},
  {"after": 46, "labId": "c3ReviewCheck", "title": "수업에 쓰기 전 내 퀴즈 점검표", "text": ["학생에게 보여 줘도 되는지, 오해 없는 표현, 생각을 여는 구성, 되풀이의 영향 점검하기"]}
 ]

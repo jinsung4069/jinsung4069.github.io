@@ -23,20 +23,20 @@
   {id:'p8',label:'이름과 전화번호 수집',answer:'none',why:'학급 전체의 경향을 보는 퀴즈이므로 개인정보를 받지 않습니다.'}]});
 
  L.add('c3IpoSort','sort',{hint:'퀴즈가 하는 일을 입력, 처리, 출력으로 나누어 봅니다.',bins:[
-  {id:'in',label:'입력',sub:'학생이 넣는 것'},{id:'proc',label:'처리',sub:'프로그램이 하는 일'},{id:'out',label:'출력',sub:'보여 주고 남기는 것'}],cards:[
+  {id:'in',label:'입력',sub:'학생이 넣는 것'},{id:'proc',label:'처리',sub:'프로그램이 하는 일'},{id:'out',label:'출력',sub:'보여 주고 기록하는 것'}],cards:[
   {id:'i1',label:'6문항에서 보기를 하나씩 선택',answer:'in',why:'학생이 퀴즈에 넣는 정보입니다.'},
   {id:'i2',label:'다음 버튼 누르기',answer:'in',why:'학생의 조작도 입력입니다.'},
   {id:'i3',label:'선택한 보기를 정답과 비교',answer:'proc',why:'입력을 받아 프로그램이 판단하는 일입니다.'},
   {id:'i4',label:'맞은 문항 수 세기',answer:'proc',why:'비교한 결과로 계산하는 일입니다.'},
   {id:'i5',label:'맞은 문항 수와 해설 보여 주기',answer:'out',why:'처리한 결과를 학생에게 보여 줍니다.'},
-  {id:'i6',label:'응답을 data 시트에 기록',answer:'out',why:'처리한 결과를 저장소에 남기는 일도 출력입니다.'}]});
+  {id:'i6',label:'응답을 data 시트에 기록',answer:'out',why:'처리한 결과를 저장소에 기록하는 일도 출력입니다.'}]});
 
  L.add('c3ColumnSort','sort',{hint:'data 시트에 저장할 정보와 저장하지 않을 정보를 나누어 봅니다.',columns:2,bins:[
   {id:'keep',label:'저장하는 정보'},{id:'drop',label:'저장하지 않는 정보'}],cards:[
   {id:'d1',label:'응답한 시각',sub:'날짜와 시간',answer:'keep',why:'응답 시각으로 수업마다 결과를 나누어 봅니다.'},
   {id:'d2',label:'문항 1~6의 응답',sub:'A~D',answer:'keep',why:'어느 문항을 많이 틀렸는지 보려면 응답이 필요합니다.'},
   {id:'d3',label:'맞은 문항 수',sub:'숫자',answer:'keep',why:'학급 전체의 이해 정도를 빠르게 봅니다.'},
-  {id:'d4',label:'학생 이름',answer:'drop',why:'학급 전체의 경향을 보는 퀴즈이므로 이름 없이도 충분합니다.'},
+  {id:'d4',label:'학생 이름',answer:'drop',why:'학급 전체의 경향을 보는 퀴즈이므로 이름이 없어도 됩니다.'},
   {id:'d5',label:'전화번호',answer:'drop',why:'퀴즈에 필요하지 않은 개인정보는 처음부터 받지 않습니다.'}]});
 
  L.add('c3DeployQuiz','quiz',{hint:'오류가 났을 때와 배포한 뒤에 할 일을 확인합니다.',closing:'메뉴 이름과 화면은 서비스가 바뀌면 달라질 수 있습니다.',questions:[
@@ -83,7 +83,7 @@
   let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();return ok;
  }
  L.add('c3PromptBuild','custom',{
-  hint:'학교급, 학년, 단원을 고르고 학습 내용을 붙여 넣습니다. 오른쪽의 빠른 실습 프롬프트는 어느 도구에서나 같이 씁니다.',
+  hint:'학교급, 학년, 단원을 선택하고 학습 내용을 붙여 넣습니다. 오른쪽의 빠른 실습 프롬프트는 어느 도구에서나 똑같이 씁니다.',
   body:`<div class="md-split" style="--split:1fr 1.25fr"><div class="md-panel"><h3>내 단원</h3><div class="c3-form">
     <label for="c3-pb-level">학교급</label><select id="c3-pb-level" data-f="level">${Object.keys(GRADES).map(v=>`<option>${v}</option>`).join('')}</select>
     <label for="c3-pb-grade">학년</label><select id="c3-pb-grade" data-f="grade"></select>
@@ -95,7 +95,7 @@
    ui.action('프롬프트 복사',async()=>ui.say(await copyText(prompt(st,false))?'프롬프트를 복사했습니다. Canva AI, Google AI Studio, Gemini Canvas의 입력 칸에 붙여 넣으세요.':'복사하지 못했습니다. 오른쪽 글을 끌어서 선택해 복사해 주세요.','good'),true);
    ui.action('처음 값으로',()=>{L.memory.set('c3PromptBuild',null);reset()});
    const grade=ui.q('#c3-pb-grade');
-   function grades(){const n=GRADES[st.level]||6;if(Number(st.grade)>n)st.grade='';grade.innerHTML=`<option value="">고르기</option>${Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('')}`;grade.value=st.grade}
+   function grades(){const n=GRADES[st.level]||6;if(Number(st.grade)>n)st.grade='';grade.innerHTML=`<option value="">선택</option>${Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('')}`;grade.value=st.grade}
    function draw(){
     ui.q('#c3-pb-out').innerHTML=prompt(st,true);L.memory.set('c3PromptBuild',st);
     const left=[['grade','학년'],['unit','단원'],['content','학습 내용']].filter(([k])=>!st[k].trim()).map(([,name])=>name);
@@ -106,8 +106,8 @@
    draw();
   }});
 
- L.add('c3ResultSort','sort',{hint:'기준을 그저 작동하는 결과와 교육적으로 써도 되는 결과로 나누어 봅니다.',columns:2,bins:[
-  {id:'works',label:'그저 작동하는 결과'},{id:'teach',label:'교육적으로 써도 되는 결과'}],cards:[
+ L.add('c3ResultSort','sort',{hint:'기준을 그저 작동하는 결과와 수업에 써도 되는 결과로 나누어 봅니다.',columns:2,bins:[
+  {id:'works',label:'그저 작동하는 결과'},{id:'teach',label:'수업에 써도 되는 결과'}],cards:[
   {id:'r1',label:'AI가 생성',answer:'works',why:'AI가 만들었다는 사실만으로는 수업에 써도 되는지 알 수 없습니다.'},
   {id:'r2',label:'형식을 갖춤',answer:'works',why:'문항과 보기의 형식이 맞아도 내용이 맞는지는 따로 확인합니다.'},
   {id:'r3',label:'화면에 잘 표시',answer:'works',why:'화면이 잘 보이는 것은 작동한다는 뜻입니다.'},
