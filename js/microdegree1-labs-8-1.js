@@ -19,7 +19,7 @@
   state:()=>({used:0,running:false,speed:1}),
   render(ui,st,reset){
    const total=STAGES.reduce((n,s)=>n+s.sec,0),toggle=ui.action('시작',()=>{st.running=!st.running;draw()},true);ui.action('처음부터',()=>{st.running=false;reset()});
-   const ROLES=[[['발표자','문제, 설계, 시연 제시'],['검토자','기록지에 메모']],[['발표자','사실만 짧게 답함'],['검토자','사실 확인 질문']],[['발표자','말하지 않고 기록'],['검토자','칭찬, 질문, 제안']],[['발표자','반영할 의견 선택'],['검토자','기록지 전달']]];
+   const ROLES=[[['발표자','문제, 설계, 시연 제시'],['검토자','기록지에 메모']],[['발표자','사실만 짧게 답함'],['검토자','사실 확인 질문']],[['발표자','말하지 않고 기록'],['검토자','칭찬, 질문, 제안']],[['발표자','반영할 의견 선택'],['검토자','갤러리 댓글']]];
    function draw(){
     const left=Math.max(0,total-st.used);ui.q('#s81-clock').textContent=`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}`;
     let before=0,now=STAGES.length;
@@ -48,7 +48,7 @@
 
  L.add('demoCheck','checklist',{hint:'내 시연을 떠올리며 여섯 항목을 점검합니다. 실행 가능성은 조건을 확인하고 대비했는지로 봅니다.',head:['점검 항목','확인 내용'],scale:['확인함','확인 중','아직'],
   lowest:'발표 전에 먼저 확인할 항목:',allGood:'여섯 항목을 모두 확인했습니다.',items:[
-  {label:'접속',question:'발표 장소의 기기와 네트워크로 도구가 열린다'},{label:'계정',question:'로그인되어 있고 비밀번호가 화면에 보이지 않는다'},
+  {label:'접속',question:'발표 장소의 기기와 네트워크로 갤러리 작품이 열린다'},{label:'계정',question:'참여 코드와 입장권이 화면에 보이지 않는다'},
   {label:'예시 자료',question:'학생 개인정보가 없는 자료이다'},{label:'대체 자료',question:'접속 실패에 대비한 화면 캡처나 녹화가 있다'},
   {label:'시간',question:'시연을 2분 안에 끝낼 수 있다'},{label:'화면',question:'알림, 다른 탭, 개인 파일이 보이지 않는다'}]});
 
