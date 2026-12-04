@@ -30,6 +30,7 @@ VIEWER_VERSION = '20261022a'  # shared viewer and picture-zoom assets
 SESSION_VERSIONS = {key: '20261113b' for key in ('1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2', '5-1', '5-2', '6-1', '6-2', '7-1', '7-2', '8-1')}
 SESSION_VERSIONS['7-2'] = '20261121a'  # the 2027 curriculum year, the assessment guidance slide, two table rows
 SESSION_VERSIONS['6-2'] = '20261114b'  # the review film after the title slide; two news videos and two more practices
+SESSION_VERSIONS['8-1'] = '20261204a'  # the 짓다 hackathon walkthrough with screenshots, sections renumbered
 
 # id, week, half, title, card summary, source slides left out because they only introduce instructors.
 SESSIONS = [
@@ -47,10 +48,10 @@ SESSIONS = [
     ('6-2', 6, '오후', '생성형 인공지능 결과 해석과 검증', '생성 원리 다시 보기, 오류의 유형, 근거 확인과 검증 절차', []),
     ('7-1', 7, '오전', '공정성과 편향성 및 책임 있는 활용 Part 2', '개인정보, 저작권, 투명성, 책임 있는 활용 기준, 학급 규칙 만들기', []),
     ('7-2', 7, '오후', '인공지능 활용 교육 프로젝트 설계', 'AI 동향, 문제 정의, 활용안 설계, 수업 사례, 활용안 작성과 점검', []),
-    ('8-1', 8, '오전', '프로젝트 발표 및 종합 평가, 수료식', '발표 운영, 동료 검토, 평가와 개선, 과정 성찰과 수료', []),
+    ('8-1', 8, '오전', '프로젝트 발표 및 종합 평가, 수료식', '짓다로 활용안 만들기, 발표 운영, 동료 검토, 평가와 개선, 과정 성찰과 수료', []),
 ]
 # Line breaks added in the working copy where a source title runs off its coloured band: (slide, find, replace).
-FIXES = {'4-2': [(4, '품질, 학습', '품질,\v학습')], '8-1': [(4, '검토, 개선과', '검토,\v개선과')],
+FIXES = {'4-2': [(4, '품질, 학습', '품질,\v학습')],
          # "오전" and "오후" named the two sessions, which the decks also call Part 1 and Part 2.
          '5-1': [(2, '오전 Part 1', 'Part 1'), (2, '오후 Part 2', 'Part 2'), (39, '오후 실습 자료로', 'Part 2 실습 자료로'),
                  (44, '오후 준비', 'Part 2 준비'), (44, '오후 실습', 'Part 2 실습')]}
