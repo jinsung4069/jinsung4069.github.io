@@ -35,8 +35,8 @@
    ui.body.addEventListener('input',e=>{if(e.target.dataset.k){st[e.target.dataset.k]=Number(e.target.value);draw()}});draw();
   }});
 
- L.add('c2TrendPick','pick',{hint:'설명을 듣기 전에 직관으로 고릅니다. 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술은 무엇일까요?',options:TRENDS,
-  after:'골랐습니다. 이 선택은 Part 2 마지막 장에서 다시 확인합니다.'});
+ L.add('c2TrendPick','pick',{hint:'설명을 듣기 전에 직관으로 선택합니다. 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술은 무엇일까요?',options:TRENDS,
+  after:'선택을 기록했습니다. Part 2 마지막 장에서 다시 확인합니다.'});
 
  L.add('c2GenaiOrder','order',{hint:'생성형 AI의 주요 장면을 일어난 순서대로 놓아 봅니다. 확인하면 시기가 나타납니다.',columns:4,seed:11,from:'2022년',to:'2026년',items:[
   {key:'2022.11',label:'ChatGPT 공개',sub:'대화형 AI 대중화'},{key:'2023.12',label:'Gemini 공개',sub:'글, 그림, 소리를 함께'},
@@ -57,11 +57,11 @@
   {q:'2026년 3월 선정된 AI 중점학교는 몇 곳일까요?',short:'AI 중점학교 수',choices:['730개교','1,141개교','2,000개교'],answer:1,why:'1,141개교가 선정되어 3년 동안 운영하며 2028년까지 2,000곳으로 늘릴 계획입니다.'},
   {q:'UNESCO가 2023년 생성형 AI 지침에서 권고한 교실 사용 최소 연령은?',short:'UNESCO 권고 최소 연령',choices:['10세','13세','16세'],answer:1,why:'사람 중심 접근과 함께 교실 사용 최소 13세를 권고했습니다.'}]});
 
- L.add('c2SchoolCheck','checklist',{hint:'우리 학교를 떠올리며 질문마다 답해 봅니다. 이어지는 모둠 토의의 쟁점을 고르는 데 씁니다.',head:['쟁점','학교에서 던질 질문'],scale:['그렇다','부분적','아니다, 모름'],
-  lowest:'[먼저 다룰 쟁점 후보]',allGood:'모든 질문에 준비되어 있습니다. 근거가 되는 학교 규정이나 사례를 떠올려 보세요.',items:[
+ L.add('c2SchoolCheck','checklist',{hint:'우리 학교를 떠올리며 항목마다 답해 봅니다. 이어지는 모둠 토의에서 쟁점을 정할 때 씁니다.',head:['쟁점','학교에서 확인할 점'],scale:['그렇다','부분적','아니다, 모름'],
+  lowest:'[먼저 다룰 쟁점 후보]',allGood:'모든 항목에 준비되어 있습니다. 근거가 되는 학교 규정이나 사례를 떠올려 보세요.',items:[
   {label:'교사 역할',question:'AI가 만든 자료를 누가 검토하고 최종 판단하는지 정해져 있다'},{label:'개인정보',question:'학생 정보를 입력하지 않고도 활동할 수 있다'},
   {label:'저작권',question:'AI 결과물과 원자료의 이용 조건을 확인한다'},{label:'접근성과 격차',question:'기기와 계정이 없는 학생도 같은 경험을 한다'},
   {label:'과의존',question:'AI 없이 생각하고 표현하는 시간이 있다'},{label:'계정과 데이터',question:'학생 계정과 학습 기록을 누가 어떻게 관리하는지 안다'}]});
 
- L.add('c2TrendReview','pick',{review:'c2TrendPick',hint:'Part 2를 모두 본 지금, 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술을 다시 골라 봅니다.',options:TRENDS,reasonLabel:'생각이 바뀌었거나 그대로인 이유를 적어 봅니다.'});
+ L.add('c2TrendReview','pick',{review:'c2TrendPick',hint:'Part 2를 모두 본 지금, 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술을 다시 선택해 봅니다.',options:TRENDS,reasonLabel:'생각이 바뀌었거나 그대로인 이유를 적어 봅니다.'});
 })();

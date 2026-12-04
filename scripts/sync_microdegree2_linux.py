@@ -39,7 +39,7 @@ DATA = ROOT / 'data/lectures' / COURSE
 IMAGES = ROOT / 'images/lectures' / COURSE
 PAGES = ROOT / 'lectures' / COURSE
 # Data, images and activity scripts of a session share this version, so no browser pairs old data with new images.
-VERSION = '20261204a'
+VERSION = '20261204b'
 SESSION_VERSIONS = {}
 
 # id, week, half, title, card summary, source slides left out because they only introduce instructors.
