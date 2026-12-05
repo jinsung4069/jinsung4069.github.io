@@ -2,42 +2,33 @@
 (()=>{
  'use strict';
  const L=window.ceLabs;if(!L)return;
- const TRENDS=[
-  {id:'reasoning',label:'추론형 모델',sub:'단계를 나누어 생각한 뒤 답함'},{id:'multimodal',label:'멀티모달',sub:'글, 그림, 소리, 영상을 함께 다룸'},
-  {id:'grounded',label:'자료 기반 생성',sub:'내가 준 자료 안에서 답과 인용 제시'},{id:'agent',label:'AI 에이전트',sub:'도구를 써서 일을 이어서 수행'},
-  {id:'small',label:'작고 저렴한 모델',sub:'기기 안 실행, 공개 모델 확산'},{id:'physical',label:'피지컬 AI',sub:'로봇처럼 현실에서 움직임'}];
 
  L.add('c2OutputsMatch','match',{hint:'8주 동안 만드는 결과물과 그 결과물을 내는 주차를 짝지어 봅니다.',leftTitle:'주차',rightTitle:'결과물',seed:3,pairs:[
   {left:'2주차',right:'교과융합 단원 구상안과 평가 루브릭'},{left:'3~7주차',right:'교과별 차시 설계'},
   {left:'7주차까지',right:'3~5차시 프로젝트 수업안'},{left:'8주차',right:'마이크로티칭, 합반 발표와 프로젝트 포트폴리오'}]});
 
- L.add('c2TrendPick','pick',{hint:'설명을 듣기 전에 직관으로 선택합니다. 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술은 무엇일까요?',options:TRENDS,
-  after:'선택을 기록했습니다. Part 2 마지막 장에서 다시 확인합니다.'});
+ L.add('c2NewsQuiz','quiz',{hint:'AI 동향 새 소식에서 본 모델, 교실 도구, 국내 소식을 확인합니다.',closing:'날짜와 수치는 2026년 12월 4일까지 나온 공식 발표 기준이며 이후 바뀔 수 있습니다.',questions:[
+  {q:'수업 자료에 AI 도구를 소개할 때 오래 쓸 수 있는 방법은 무엇일까요?',short:'수업 자료에 적을 내용',choices:['모델 이름 적기','기능과 이용 조건 적기','가장 최신 모델만 소개하기'],answer:1,why:'몇 주 사이에 앱의 기본 모델이 바뀌므로 모델 이름보다 기능과 이용 조건을 적습니다.'},
+  {q:'Claude Fable 5.2와 같은 모델이지만 검증받은 기관에만 제공되는 모델은 무엇일까요?',short:'검증 기관에만 제공되는 모델',choices:['Claude Mythos 5.2','Gemini 4 Carbon','Gemini 4 Neon'],answer:0,why:'Fable 5.2와 Mythos 5.2는 같은 기반 모델이며 Mythos는 보안과 생명과학 분야의 검증 기관에만 제공됩니다.'},
+  {q:'2026년 11월부터 Google Classroom 과제에 넣을 수 있게 된 AI 학습 기능은 무엇일까요?',short:'Classroom 과제의 AI 학습 기능',choices:['Guided Learning','Deep Research','Gemini Live'],answer:0,why:'교사가 과제에 Guided Learning을 넣으면 학생의 진행 상황과 대화 기록을 볼 수 있습니다. 학생과 보호자에게 미리 알리고 학교의 관리자 설정을 확인합니다.'},
+  {q:'교육부가 11월 21일부터 12월 5일까지 기업 사옥에서 연 공동연수의 대상은 누구일까요?',short:'교사 역량 강화 공동연수 대상',choices:['AI·융합교육 교사연구회 교사와 시도교육청 담당자','AI 중점학교 학생과 보호자','교원양성대학 예비교사와 교수'],answer:0,why:'약 240명이 마이크로소프트, 구글, 아마존웹서비스의 사옥에서 AI 도구로 수업 자료를 만드는 실습형 연수입니다.'},
+  {q:'2026년 11월 28일 성과공유회에서 운영 성과를 나눈 AI 중점학교는 몇 곳일까요?',short:'성과를 나눈 AI 중점학교 수',choices:['730교','1,141교','2,000교'],answer:1,why:'1,141교가 정보 수업 시간 확대, AI 기반 교과 융합교육 같은 운영 성과를 나누었고 우수사례 공모전 10교가 교육부 장관상을 받았습니다.'}]});
 
- L.add('c2GenaiOrder','order',{hint:'생성형 AI의 주요 장면을 일어난 순서대로 놓아 봅니다. 확인하면 시기가 나타납니다.',columns:4,seed:11,from:'2022년',to:'2026년',items:[
-  {key:'2022.11',label:'ChatGPT 공개',sub:'대화형 AI 대중화'},{key:'2023.12',label:'Gemini 공개',sub:'글, 그림, 소리를 함께'},
-  {key:'2024.5',label:'GPT-4o 공개',sub:'실시간 음성 대화'},{key:'2024.9',label:'o1 공개',sub:'생각한 뒤 답하는 추론'},
-  {key:'2025.1',label:'DeepSeek-R1',sub:'추론 모델 공개 배포'},{key:'2025.8',label:'GPT-5 공개',sub:'질문에 따라 추론 선택'},
-  {key:'2026.6',label:'Claude Fable 5',sub:'상위 모델은 제한 공개'},{key:'2026.10',label:'GPT-6 공개',sub:'차트와 버튼으로 답함'}]});
+ L.add('c2FrameworkMatch','match',{hint:'국제 AI 역량 기준과 그 기준의 특징을 짝지어 봅니다.',leftTitle:'기준',rightTitle:'특징',seed:9,pairs:[
+  {left:'UNESCO 교사 AI 역량',right:'영역 5개, AI 교수법과 전문성 개발 영역 포함'},{left:'UNESCO 학생 AI 역량',right:'영역 4개, AI 시스템 설계 영역 포함'},
+  {left:'OECD와 EU AI 리터러시',right:'역량 19개, AI와 함께하기와 AI 관리하기 영역'},{left:'PISA 2029 MAIL',right:'15세 학생의 미디어와 AI 리터러시 평가'}]});
 
- L.add('c2RiskMatch','match',{hint:'AI의 위험과 학교에서 생길 수 있는 장면을 짝지어 봅니다.',leftTitle:'위험',rightTitle:'학교에서 생길 수 있는 장면',seed:5,pairs:[
-  {left:'환각',right:'없는 자료나 통계를 사실처럼 제시'},{left:'편향',right:'특정 집단을 둘러싼 고정관념이 담긴 예문'},
-  {left:'딥페이크',right:'친구 얼굴을 합성한 사진과 영상'},{left:'저작권',right:'남의 그림과 글을 출처 없이 학습자료에 사용'},
-  {left:'개인정보',right:'학생 이름과 상담 내용을 AI에 입력'},{left:'과의존',right:'스스로 생각하기 전에 AI에 먼저 묻기'}]});
+ const DOMAINS=[
+  {id:'human',label:'인간 중심 사고방식',sub:'2주차 오전'},{id:'ethics',label:'AI 윤리',sub:'3주차'},
+  {id:'basics',label:'AI 기초와 활용',sub:'3주차'},{id:'pedagogy',label:'AI 교수법',sub:'2주차 오후, 3~7주차'},
+  {id:'growth',label:'전문성 개발',sub:'8주차'}];
 
- L.add('c2PolicyQuiz','quiz',{hint:'정책 동향에서 본 날짜와 수치를 확인합니다.',closing:'날짜와 수치는 공식 발표 기준이며 이후 바뀔 수 있습니다.',questions:[
-  {q:'인공지능 기본법은 언제부터 시행되었을까요?',short:'인공지능 기본법 시행 시기',choices:['2025년 1월','2026년 1월','2026년 3월'],answer:1,why:'2025년 1월에 공포되었고 2026년 1월 22일부터 시행되었습니다.'},
-  {q:'인공지능 기본법에서 의무를 지는 주체는 누구일까요?',short:'기본법의 의무 주체',choices:['AI를 쓰는 교사','AI를 개발하거나 제공하는 사업자','AI를 쓰는 학생과 보호자'],answer:1,why:'의무의 주체는 사업자입니다. 다만 학교가 평가에 AI 도구를 들일 때 무엇을 확인할지 묻는 근거가 됩니다.'},
-  {q:'초중등 학생 평가에 쓰이는 AI는 인공지능 기본법의 고영향 AI에 포함된다.',short:'학생 평가용 AI와 고영향 AI',choices:['그렇다','아니다'],answer:0,why:'제2조는 초중등 학생 평가에 쓰이는 AI를 고영향 AI 영역에 포함합니다.'},
-  {q:'2025년 8월 법 개정 뒤 AI 디지털교과서의 지위는 무엇이 되었을까요?',short:'AI 디지털교과서의 지위',choices:['교과서','교육자료','학습지원 소프트웨어 인증 도구'],answer:1,why:'교육자료로 바뀌어 학교가 쓸지와 무엇을 쓸지를 정합니다.'},
-  {q:'2026년 3월 선정된 AI 중점학교는 몇 곳일까요?',short:'AI 중점학교 수',choices:['730개교','1,141개교','2,000개교'],answer:1,why:'1,141개교가 선정되어 3년 동안 운영하며 2028년까지 2,000곳으로 늘릴 계획입니다.'},
-  {q:'UNESCO가 2023년 생성형 AI 지침에서 권고한 교실 사용 최소 연령은?',short:'UNESCO 권고 최소 연령',choices:['10세','13세','16세'],answer:1,why:'사람 중심 접근과 함께 교실 사용 최소 13세를 권고했습니다.'}]});
+ L.add('c2CompetencyCheck','checklist',{hint:'UNESCO 교사 AI 역량 표를 떠올리며 영역마다 지금 나의 수준을 표시합니다. 습득에 이르지 않았다고 느끼는 영역은 아직에 표시합니다.',head:['영역','확인할 모습'],scale:['창조','심화','습득','아직'],
+  lowest:'[8주 동안 먼저 키울 영역 후보]',allGood:'모든 영역을 창조 수준으로 표시했습니다. 동료와 나눌 수업 사례를 떠올려 보세요.',items:[
+  {label:'인간 중심 사고방식',question:'사람의 주체성과 책임을 지키며 AI의 제안을 판단한다'},{label:'AI 윤리',question:'윤리 원칙에 따라 AI를 안전하고 책임 있게 쓴다'},
+  {label:'AI 기초와 활용',question:'AI의 원리를 알고 수업과 업무에 도구를 쓴다'},{label:'AI 교수법',question:'AI를 수업 설계와 교수법에 엮어 쓴다'},
+  {label:'전문성 개발',question:'AI로 배우고 동료와 함께 수업을 개선한다'}]});
 
- L.add('c2SchoolCheck','checklist',{hint:'우리 학교를 떠올리며 항목마다 답해 봅니다. 이어지는 활동에서 쟁점을 정할 때 씁니다.',head:['쟁점','학교에서 확인할 점'],scale:['그렇다','부분적','아니다, 모름'],
-  lowest:'[먼저 다룰 쟁점 후보]',allGood:'모든 항목에 준비되어 있습니다. 근거가 되는 학교 규정이나 사례를 떠올려 보세요.',items:[
-  {label:'교사 역할',question:'AI가 만든 자료를 누가 검토하고 최종 판단하는지 정해져 있다'},{label:'개인정보',question:'학생 정보를 입력하지 않고도 활동할 수 있다'},
-  {label:'저작권',question:'AI 결과물과 원자료의 이용 조건을 확인한다'},{label:'접근성과 격차',question:'기기와 계정이 없는 학생도 같은 경험을 한다'},
-  {label:'과의존',question:'AI 없이 생각하고 표현하는 시간이 있다'},{label:'계정과 데이터',question:'학생 계정과 학습 기록을 누가 어떻게 관리하는지 안다'}]});
-
- L.add('c2TrendReview','pick',{review:'c2TrendPick',hint:'Part 2를 모두 본 지금, 1년 안에 내 수업이나 업무를 가장 크게 바꿀 기술을 다시 선택해 봅니다.',options:TRENDS,reasonLabel:'생각이 바뀌었거나 그대로인 이유를 적어 봅니다.'});
+ L.add('c2GoalPick','pick',{hint:'8주 동안 가장 키우고 싶은 영역을 정합니다. 영역 아래에는 그 영역을 주로 다루는 주차가 있습니다.',options:DOMAINS,
+  reasonLabel:'어느 주차에서 무엇을 해 볼지 한 문장으로 적어 봅니다.',after:'목표를 적었습니다. 이 탭을 닫으면 지워지므로 따로 메모해 두고 8주차 성찰에서 다시 확인합니다.'});
 })();

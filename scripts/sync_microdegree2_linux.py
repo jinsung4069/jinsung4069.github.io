@@ -39,13 +39,13 @@ DATA = ROOT / 'data/lectures' / COURSE
 IMAGES = ROOT / 'images/lectures' / COURSE
 PAGES = ROOT / 'lectures' / COURSE
 # Data, images and activity scripts of a session share this version, so no browser pairs old data with new images.
-VERSION = '20261205b'
+VERSION = '20261205c'
 SESSION_VERSIONS = {}
 
 # id, week, half, title, card summary, source slides left out because they only introduce instructors.
 # The third week runs in two classes, A in the morning and B in the afternoon, with the same deck.
 SESSIONS = [
-    ('1-2', 1, '오후', '개강식 및 오리엔테이션', '과정 2 안내, 시간표와 이수 기준, AI 기술 동향, AI 교육 정책과 쟁점', [5]),
+    ('1-2', 1, '오후', '개강식 및 오리엔테이션', '과정 2 안내, 시간표와 이수 기준, AI 동향 새 소식, 국제 AI 역량 기준과 연구 동향', [5]),
     ('2-1', 2, '오전', 'AI융합교육의 이해', 'AI의 제안과 교사의 판단, AI융합교육의 개념과 수업 유형, 바이브 코딩', []),
     ('3-1', 3, '분반', '생성형 AI 도구 실습', '단원 확인 퀴즈를 기획부터 배포까지 열 단계로 만들기, 도구별 빠른 실습, 수업에 쓰기 전 검토', []),
 ]
