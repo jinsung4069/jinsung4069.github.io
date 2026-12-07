@@ -14,6 +14,7 @@
 | 9 | 인공지능의 이해 | 28 |
 | 10 | 디지털 윤리와 저작권 | 60 |
 | 11 | 피지컬 컴퓨팅 | 42 |
+| 12 | Minecraft Education을 활용한 AI·SW교육 실제 | 30 |
 
 원본의 `10 인공지능의 이해`는 사용자 지정에 따라 9번으로 배치했다. 원본 자료와 개념별 체험으로 구성했으며, 설명 슬라이드 복원 후 현재 전체 465장이다.
 
@@ -60,3 +61,17 @@ python scripts/sync_slide_layers.py --course computer-education2 --source-dir <P
 - 체험은 "모이면 보이는 사람"(26쪽), 게임 실습은 "교무실 저작권 상담소"(62쪽)로 바꿨다. 전체 62쪽이다.
 
 2026-11-12 10번 강의 퀴즈: 36쪽부터의 저작권 퀴즈는 문제를 먼저 보이고, "정답 보기" 단추나 다음으로 넘기는 조작에서 정답을 보인다. 원본 PPTX에서 클릭하면 나타나도록 애니메이션이 걸린 도형을 숨겨 내보낸 그림이 `images/lectures/computer-education2/10/question`에 있고, 각 슬라이드의 `question`이 그 주소다. 18장에 적용했다. 정답이 나오기 전에는 글자 줄과 그림 확대를 넣지 않는다. 인쇄에는 정답이 있는 그림만 쓴다. `tests/lecture-quiz.browser.cjs`가 확인한다.
+
+2026-12-07 12번 강의 추가: 사용자가 준 Minecraft Education Field Agent 발표자료를 강의자료 기본 서식으로 고친 PPTX로 만들었다. 2~11번과 서식이 달라 슬라이드 모양도 다르다. 원본 파일은 수정하지 않았다.
+
+12번은 PowerPoint 대신 리눅스의 LibreOffice로 내보냈다. `scripts/sync_computer_education2_linux.py`가 PPTX를 PDF로 바꿔 쪽마다 2000 × 1125 WebP를 만들고, 같은 PDF에서 `lines`와 `pictures`를 읽는다. Freesentation 글꼴을 설치한 환경에서 돌린다.
+
+```text
+python scripts/sync_computer_education2_linux.py --source <PPTX> --number 12 --title "<강의 제목>" --work-dir <임시 폴더>
+```
+
+- `text`에는 레이아웃에 고정된 글자, 제목, 본문을 차례로 넣고 출처와 영상 줄은 맨 뒤에 둔다. 제목 칸이 없는 마지막 쪽은 레이아웃 글자 "감사합니다"를 제목으로 쓴다.
+- 11쪽 유튜브 예고편은 `embeds`로 슬라이드 안에서 재생한다. 11쪽과 28쪽에서 주소가 그대로 적힌 줄은 `linkAreas`로 그 자리를 누르면 열린다.
+- 8쪽과 17쪽의 움직이는 GIF는 흰 배경의 소리 없는 MP4로 바꿔 `animations`에 넣었다. 파일은 `media/lectures/computer-education2/`에 있다.
+- 한글 레이블을 코드로 얹은 도식은 레이블까지 그린 모습으로 확대한다. 그림에서 슬라이드 크기의 2% 안에 놓인 글상자를 가장 가까운 그림의 레이블로 본다.
+- 발표자 노트와 숨긴 슬라이드는 게시하지 않았다.
