@@ -70,4 +70,4 @@ jobs:
           node tests/lecture-gate.browser.cjs http://127.0.0.1:8772
           node tests/site-audit-fixes.browser.cjs http://127.0.0.1:8772
           node tests/computer-education2-games.browser.cjs http://127.0.0.1:8772
-          node tests/lecture-layers.browser.cjs http://127.0.0.1:8772 computer-education2/8,computer-education2/9,computer-education2/10,computer-education2/11
+          node tests/lecture-layers.browser.cjs http://127.0.0.1:8772 computer-education2/8,computer-education2/9,computer-education2/10,computer-education2/11,computer-education2/12
