@@ -39,7 +39,7 @@ DATA = ROOT / 'data/lectures' / COURSE
 IMAGES = ROOT / 'images/lectures' / COURSE
 PAGES = ROOT / 'lectures' / COURSE
 # Data, images and activity scripts of a session share this version, so no browser pairs old data with new images.
-VERSION = '20261205c'
+VERSION = '20261212a'
 SESSION_VERSIONS = {}
 
 # id, week, half, title, card summary, source slides left out because they only introduce instructors.
@@ -63,8 +63,9 @@ SCHEDULE = [(re.compile(r'(\d주차)\s*\d{1,2}월\s*\d{1,2}일\([월화수목금
 SCHEDULE_LINES = {'1-2': {12: re.compile(r'\d{1,2}/\d{1,2}'), 13: re.compile(r'\d{1,2}/\d{1,2}|\d{1,2}월 \d{1,2}일 휴강.*')}}
 SCHEDULE_LEFT = re.compile(md.SCHEDULE_LEFT.pattern + r'|[AB]반 오[전후]|\d{1,2}월 \d{1,2}일 휴강')
 # Text edits in the working copy: (slide, find, replace). Class times and "the afternoon" belong to one run of the course.
-FIXES = {'2-1': [(20, '결과는 오후 교과융합', '결과는 교과융합'), (32, ', A반 오전, B반 오후', '')]}
+FIXES = {'2-1': [(29, '결과는 오후 교과융합', '결과는 교과융합'), (44, ', A반 오전, B반 오후', '')]}
 A = linux.A
+R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 
 
 def rewrite(p, new):
@@ -115,6 +116,16 @@ def fix(slide, find, replace):
     return False
 
 
+def linked(slide):
+    """Web addresses linked from slide text, such as a source line, join the related links of the page."""
+    rels = slide.part.rels
+    found = []
+    for link in slide._element.iter(A + 'hlinkClick'):
+        rel = rels.get(link.get(R + 'id'))
+        if rel is not None and rel.is_external and re.match(r'https?://', rel.target_ref): found.append(rel.target_ref)
+    return found
+
+
 def video_info(video):
     """Embedding answers recorded for 과정1 are reused. An unknown video opens on YouTube from its thumbnail."""
     known = json.loads((md.DATA / 'videos.json').read_text(encoding='utf-8'))
@@ -156,7 +167,7 @@ def sync(source, key, work, uno_python):
         raw = ' '.join(texts)
         assert not LEFTOVER.search(raw), f'{key}: instructor text remains on slide {number}: {LEFTOVER.findall(raw)}'
         assert not SCHEDULE_LEFT.search(raw), f'{key}: a session date or running time remains on slide {number}: {SCHEDULE_LEFT.findall(raw)}'
-        links = list(dict.fromkeys(re.findall(r'https?://[A-Za-z0-9._~:/?#\[\]@!$&()*+,;=%-]+', raw)))
+        links = list(dict.fromkeys(re.findall(r'https?://[A-Za-z0-9._~:/?#\[\]@!$&()*+,;=%-]+', raw) + linked(slide)))
         record = dict(title=title if number == 1 else algo.slide_title(slide, texts, f'{number}쪽'), text=texts, links=links, sourcePage=number)
         videos = md.YOUTUBE.findall(raw)
         taken[number] = []

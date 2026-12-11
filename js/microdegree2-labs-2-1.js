@@ -91,4 +91,53 @@
   {left:'덧붙이지 않기',right:'요청한 것만 만들고 더 필요해 보이는 것은 만들지 말고 알려만 줘.'},
   {left:'필요한 부분만 고치기',right:'다른 부분은 그대로 두고 이 부분만 고쳐 줘.'},
   {left:'성공 기준 정하기',right:'이 결과가 잘 만들어졌는지 확인할 방법을 함께 알려 줘.'}]});
+
+ // The lesson analysis of the slide before, kept as a card. Nothing typed here leaves the browser.
+ L.style(`.md-lab .c2-form{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.42em .7em;font-size:.84em}
+.md-lab .c2-form>label,.md-lab .c2-form>span{color:#2c478f;font-weight:800}.md-lab .c2-form .md-text,.md-lab .c2-form select{width:100%;min-width:0;font-size:1em}
+.md-lab .c2-acts{display:flex;flex-wrap:wrap;gap:.2em .9em}.md-lab .c2-acts label{display:inline-flex;align-items:center;gap:.3em;color:#1c2c4c;font-weight:600;cursor:pointer}
+.md-lab .c2-card{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:max-content minmax(0,1fr);align-content:start;gap:.38em .8em;margin:0;padding:.6em .85em;border:1px solid #b9c6e6;border-radius:.5em;background:#fff;font-size:.8em;line-height:1.45}
+.md-lab .c2-card dt{color:#2c478f;font-weight:800}.md-lab .c2-card dd{margin:0;color:#1c2c4c;overflow-wrap:anywhere}.md-lab .c2-card dd[data-empty]{color:#8a94ad}
+.md-lab .c2-card dd.c2-risk{justify-self:start;padding:0 .35em;border-radius:.25em;background:#fff7df;color:#7a4a00;font-weight:700}`);
+ const ACTS=['이해','체험','활용','개발','판단'],FUSIONS=['내용적 융합','방법적 융합'],ACCEPTS=['그대로 받아들이기','제안을 고쳐 쓰기','참고하고 직접 결정하기'];
+ // The risks are those of the role and risk table a few slides before.
+ const RISKS={'멘토':'오류가 섞인 피드백을 학생이 검토 없이 수용','튜터':'주제마다 들쭉날쭉한 지식, 그럴듯한 오답','코치':'학생에게 맞지 않는 조언 방식, 틀린 조언','팀원':'오류, 모둠원과 어긋나는 의견',
+  '학생':'틀린 내용 고집, 가르치며 배우는 효과 감소','시뮬레이터':'실제와 맞지 않는 상황','도구':'작업과 함께 생각까지 AI에 맡김'};
+ const options=list=>`<option value="">선택</option>${list.map(v=>`<option>${v}</option>`).join('')}`;
+ const cardRows=st=>[['교과와 차시',st.unit.trim()],['학습 목표',st.goal.trim()],['융합 방식',st.fusion],['학습활동',ACTS.filter(a=>st.acts.includes(a)).map(a=>'AI '+a).join(', ')],
+  ['AI의 역할',st.role],['살필 위험',RISKS[st.role]||''],['받아들이는 방식',st.accept],['학습 증거',st.evidence.trim()]];
+ const cardText=st=>['[내 교과 차시 분석 카드]',...cardRows(st).map(([k,v])=>`${k}: ${v||'-'}`)].join('\n');
+ async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch{}
+  const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.cssText='position:fixed;left:-99em';document.body.append(area);area.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();return ok;
+ }
+ L.add('c2LessonCard','custom',{
+  hint:'담당 교과에서 AI를 넣을 차시를 정해 칸을 채웁니다. 적은 내용은 이 탭에만 저장되므로 탭을 닫기 전에 복사하거나 내려받습니다.',
+  body:`<div class="md-split" style="--split:1.1fr 1fr"><div class="md-panel"><h3>내 차시</h3><div class="c2-form">
+    <label for="c2-lc-unit">교과와 차시</label><input class="md-text" id="c2-lc-unit" data-f="unit" type="text" maxlength="40" autocomplete="off" placeholder="교과, 학년, 단원, 차시">
+    <label for="c2-lc-goal">학습 목표</label><input class="md-text" id="c2-lc-goal" data-f="goal" type="text" maxlength="60" autocomplete="off" placeholder="이 차시에서 학생이 할 수 있게 될 일">
+    <label for="c2-lc-fusion">융합 방식</label><select id="c2-lc-fusion" data-f="fusion">${options(FUSIONS)}</select>
+    <span id="c2-lc-acts">학습활동</span><div class="c2-acts" role="group" aria-labelledby="c2-lc-acts">${ACTS.map(a=>`<label><input type="checkbox" data-act="${a}">${a}</label>`).join('')}</div>
+    <label for="c2-lc-role">AI의 역할</label><select id="c2-lc-role" data-f="role">${options(Object.keys(RISKS))}</select>
+    <label for="c2-lc-accept">받아들이는 방식</label><select id="c2-lc-accept" data-f="accept">${options(ACCEPTS)}</select>
+    <label for="c2-lc-evidence">학습 증거</label><input class="md-text" id="c2-lc-evidence" data-f="evidence" type="text" maxlength="60" autocomplete="off" placeholder="목표에 이르렀음을 보여 줄 학생의 기록">
+   </div></div><div class="md-panel"><h3>차시 분석 카드</h3><dl class="c2-card" id="c2-lc-card"></dl></div></div>`,
+  state:()=>L.memory.get('c2LessonCard')||{unit:'',goal:'',fusion:'',acts:[],role:'',accept:'',evidence:''},
+  render(ui,st,reset){
+   ui.action('카드 복사',async()=>{const ok=await copyText(cardText(st));ui.say(ok?'카드를 복사했습니다. 활동지나 메모장에 붙여 넣습니다.':'복사하지 못했습니다. 카드 내려받기로 파일을 저장합니다.',ok?'good':'bad')},true);
+   ui.action('카드 내려받기',()=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+cardText(st)+'\n'],{type:'text/plain;charset=utf-8'}));a.download='내 교과 차시 분석 카드.txt';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);ui.say('카드를 텍스트 파일로 내려받았습니다.','good')});
+   ui.action('처음 값으로',()=>{L.memory.set('c2LessonCard',null);reset()});
+   function draw(){
+    const rows=cardRows(st),left=rows.filter(([k,v])=>k!=='살필 위험'&&!v).map(([k])=>k);
+    ui.q('#c2-lc-card').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd${v?(k==='살필 위험'?' class="c2-risk"':''):' data-empty'}>${v?L.esc(v):'-'}</dd>`).join('');
+    L.memory.set('c2LessonCard',st);
+    ui.say(left.length===rows.length-1?'왼쪽 칸에 적은 내용이 오른쪽 카드에 바로 나타납니다.':left.length?`비어 있는 칸: ${left.join(', ')}`:'카드를 완성했습니다. 옆 사람과 카드를 비교하며 AI를 뺀 수업과 무엇이 달라지는지 이야기합니다.',left.length?'':'good');
+   }
+   ui.all('[data-f]').forEach(el=>{el.value=st[el.dataset.f];el.oninput=()=>{st[el.dataset.f]=el.value;draw()}});
+   ui.all('[data-act]').forEach(el=>{el.checked=st.acts.includes(el.dataset.act);el.onchange=()=>{st.acts=ACTS.filter(a=>a===el.dataset.act?el.checked:st.acts.includes(a));draw()}});
+   draw();
+  }});
 })();
