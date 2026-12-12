@@ -39,7 +39,7 @@ DATA = ROOT / 'data/lectures' / COURSE
 IMAGES = ROOT / 'images/lectures' / COURSE
 PAGES = ROOT / 'lectures' / COURSE
 # Data, images and activity scripts of a session share this version, so no browser pairs old data with new images.
-VERSION = '20261212a'
+VERSION = '20261212b'
 SESSION_VERSIONS = {}
 
 # id, week, half, title, card summary, source slides left out because they only introduce instructors.
@@ -63,7 +63,7 @@ SCHEDULE = [(re.compile(r'(\d주차)\s*\d{1,2}월\s*\d{1,2}일\([월화수목금
 SCHEDULE_LINES = {'1-2': {12: re.compile(r'\d{1,2}/\d{1,2}'), 13: re.compile(r'\d{1,2}/\d{1,2}|\d{1,2}월 \d{1,2}일 휴강.*')}}
 SCHEDULE_LEFT = re.compile(md.SCHEDULE_LEFT.pattern + r'|[AB]반 오[전후]|\d{1,2}월 \d{1,2}일 휴강')
 # Text edits in the working copy: (slide, find, replace). Class times and "the afternoon" belong to one run of the course.
-FIXES = {'2-1': [(29, '결과는 오후 교과융합', '결과는 교과융합'), (44, ', A반 오전, B반 오후', '')]}
+FIXES = {'2-1': [(31, '결과는 오후 교과융합', '결과는 교과융합'), (48, ', A반 오전, B반 오후', '')]}
 A = linux.A
 R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 
