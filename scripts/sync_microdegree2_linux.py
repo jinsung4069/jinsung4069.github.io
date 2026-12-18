@@ -17,8 +17,8 @@ Freesentation fonts installed, as for sync_ai_algorithm_linux.py.
     python scripts/sync_microdegree2_linux.py --pages-only
 
 The source folder holds one deck per week, named as the course keeps them: "1주차(12.05)_오후_..."
-Activities listed in labs/<session>.json are merged after their anchor slides, and the course and
-session pages are rewritten from the catalog.
+Activities listed in labs/<session>.json and SVG diagrams are merged after their anchor slides.
+The course and session pages are rewritten from the catalog.
 """
 from pathlib import Path
 from html import escape
@@ -40,7 +40,10 @@ IMAGES = ROOT / 'images/lectures' / COURSE
 PAGES = ROOT / 'lectures' / COURSE
 # Data, images and activity scripts of a session share this version, so no browser pairs old data with new images.
 VERSION = '20261212b'
-SESSION_VERSIONS = {}
+SESSION_VERSIONS = {'3-1': '20261218a'}
+
+# Source PPTX page -> diagram. Keep SVGs outside the session folders replaced by sync().
+DIAGRAMS = {'3-1': {17: 'wireframe', 19: 'quiz-data-flow', 22: 'html-css-javascript'}}
 
 # id, week, half, title, card summary, source slides left out because they only introduce instructors.
 # The third week runs in two classes, A in the morning and B in the afternoon, with the same deck.
@@ -236,21 +239,45 @@ def sync(source, key, work, uno_python):
                           embeds=sum(len(s.get('embeds', [])) for s in slides)), ensure_ascii=False))
 
 
-def merge_labs(only=None):
-    """Place the activities of labs/<session>.json after their anchor slides."""
+def diagram_slide(key, after, name):
+    """Use the SVG's title and introduction as selectable text, its description for reading mode."""
+    path = IMAGES / 'diagrams' / key / f'{name}.svg'
+    svg = etree.parse(str(path)).getroot()
+    src = '/' + path.relative_to(ROOT).as_posix()
+    lines = []
+    # Only the two top-level text elements are outside the enlargeable diagram.
+    for line in svg.findall('{*}text'):
+        x, y, width, size = (int(line.get(attr)) for attr in ('x', 'y', 'textLength', 'font-size'))
+        lines.append([x / 2000, round((y - size) / 1125, 4), width / 2000, round(1.2 * size / 1125, 4), line.text])
+    title, intro = (line[4] for line in lines)
+    description = [s.strip() for s in svg.findtext('{*}desc').splitlines() if s.strip()]
+    return dict(title=title, text=[title, intro, *description], links=[], diagramId=name, sourceAfter=after,
+                image=src, lines=lines, pictures=[dict(src=src, x=.04, y=.23, width=.92, height=.72)])
+
+
+def merge_supplements(only=None):
+    """Rebuild the activities and diagrams from their original PPTX page numbers."""
     for key, *_ in SESSIONS:
         path, lab_path = DATA / f'{key}.json', DATA / 'labs' / f'{key}.json'
         if not path.exists() or only and key not in only: continue
         labs = json.loads(lab_path.read_text(encoding='utf-8')) if lab_path.exists() else []
         data = json.loads(path.read_text(encoding='utf-8'))
-        slides = [s for s in data['slides'] if s.get('kind') != 'lab']
+        slides = [s for s in data['slides'] if s.get('kind') != 'lab' and 'diagramId' not in s]
         anchors = {s['sourcePage'] for s in slides}
+        diagrams = DIAGRAMS.get(key, {})
+        assert diagrams.keys() <= anchors, f'{key}: missing diagram anchor'
         for lab in labs:
             assert lab['after'] in anchors, f"{key}: activity anchor {lab['after']} is not a published slide"
         assert len({lab['labId'] for lab in labs}) == len(labs), f'{key}: activity ids must be unique'
-        data['slides'] = [item for slide in slides for item in [slide, *[
-            dict(title=lab['title'], text=lab.get('text', []), links=[], kind='lab', labId=lab['labId'], sourceAfter=lab['after'])
-            for lab in labs if lab['after'] == slide['sourcePage']]]]
+        data['slides'] = []
+        for slide in slides:
+            page = slide['sourcePage']
+            data['slides'].append(slide)
+            if page in diagrams:
+                data['slides'].append(diagram_slide(key, page, diagrams[page]))
+            data['slides'].extend(
+                dict(title=lab['title'], text=lab.get('text', []), links=[], kind='lab', labId=lab['labId'], sourceAfter=page)
+                for lab in labs if lab['after'] == page)
         md.save(path, json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
 
 
@@ -334,7 +361,7 @@ def main():
             matches = [f for f in args.source_dir.glob('*.pptx') if re.match(rf'{week}주차\(', f.name)]
             assert len(matches) == 1, f'{key}: expected one source deck for week {week}, found {len(matches)}'
             sync(matches[0].resolve(), key, work, args.uno_python)
-    merge_labs(only)
+    merge_supplements(only)
     write_pages(only)
 
 

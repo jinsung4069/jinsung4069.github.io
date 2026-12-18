@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1125" viewBox="0 0 2000 1125" role="img" aria-labelledby="heading" aria-describedby="description">
+  <desc id="description">
+    브라우저에서 실행되는 프론트엔드(Index.html)는 학생의 답 여섯 개를 받아 google.script.run으로 백엔드에 보냅니다.
+    서버에서 실행되는 백엔드(Code.gs)는 답을 정답과 비교합니다. 예시에서는 1, 2, 4, 6번을 맞혔습니다.
+    백엔드는 스프레드시트의 data 시트에 응답 시각, 문항별 답, 맞은 문항 수를 한 줄로 기록하고 학생 화면에 채점 결과와 해설을 돌려줍니다.
+  </desc>
+  <style>
+    svg { font-family: "Freesentation 5 Medium", Freesentation, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; fill: #182439; font-weight: 500; text-rendering: geometricPrecision }
+    #heading { fill: white; font-weight: 700 }
+    .label { font-size: 42px; font-weight: 700; fill: #3557a8 }
+    .file { font-size: 36px; font-weight: 600 }
+    .caption { font-size: 37px; font-weight: 600 }
+    .outline { fill: white; stroke: #36579f; stroke-width: 7; stroke-linejoin: round }
+    .line { fill: none; stroke: #a6b8db; stroke-width: 3 }
+    .action { fill: white; font-weight: 700 }
+    .arrow { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round }
+    .step { fill: #3557a8; font-size: 34px; font-weight: 700 }
+    .answers { font-size: 34px; font-weight: 700; fill: #284783 }
+    .correction { fill: #b74712; font-weight: 700 }
+  </style>
+
+  <rect width="2000" height="1125" fill="white"/>
+  <path fill="#3f5dae" d="M0 0H1462L1398 132H0Z M0 1105H2000V1125H0Z"/>
+  <text id="heading" x="32" y="84" font-size="50" textLength="603" lengthAdjust="spacingAndGlyphs">프론트엔드, 백엔드, 저장소의 역할</text>
+  <text x="102" y="217" font-size="42" textLength="983" lengthAdjust="spacingAndGlyphs">학생이 답을 제출하면 어디에서 채점하고, 결과는 어디에 남을까요?</text>
+
+  <defs>
+    <g id="response" class="answers">
+      <text x="0">B</text><text x="54">A</text><text x="108">C</text>
+      <text x="162">D</text><text x="216">A</text><text x="270">B</text>
+    </g>
+    <path id="check" d="M-13 0L-4 10L14 -12" stroke="#36579f"/>
+    <path id="wrong" d="M-10 -10L10 10M-10 10L10 -10" stroke="#c65518"/>
+  </defs>
+
+  <g text-anchor="middle" font-size="32">
+    <g transform="translate(306 0)">
+      <text class="label" y="334">프론트엔드</text>
+      <text class="file" y="390">브라우저의 Index.html</text>
+      <rect class="outline" x="-204" y="460" width="408" height="326" rx="20"/>
+      <path d="M-202 515H202" class="line"/>
+      <g fill="#7a94c7">
+        <circle cx="-170" cy="489" r="8"/><circle cx="-142" cy="489" r="8"/><circle cx="-114" cy="489" r="8"/>
+      </g>
+      <text y="578" font-weight="700">내가 고른 답</text>
+      <rect x="-162" y="602" width="324" height="63" rx="10" fill="#eaf1ff"/>
+      <use href="#response" x="-135" y="645"/>
+      <rect x="-162" y="690" width="324" height="66" rx="10" fill="#3f5dae"/>
+      <text class="action" y="734">제출하기</text>
+      <path d="M-238 792H238Q233 820 195 820H-195Q-233 820 -238 792Z" fill="#d8e5fc" stroke="#36579f" stroke-width="7" stroke-linejoin="round"/>
+      <text class="caption" y="925">학생이 고른 답을 보내고</text>
+      <text class="caption" y="983">채점 결과와 해설을 표시</text>
+    </g>
+
+    <g transform="translate(1000 0)">
+      <text class="label" y="334">백엔드</text>
+      <text class="file" y="390">서버의 Code.gs</text>
+      <path class="outline" d="M-196 453H140L217 530V797Q217 817 197 817H-197Q-217 817 -217 797V474Q-217 453 -196 453Z"/>
+      <path d="M140 455V530H215" fill="#d8e5fc" stroke="#36579f" stroke-width="7" stroke-linejoin="round"/>
+      <text y="527" font-weight="700">답안 비교</text>
+      <g font-size="30">
+        <text x="-156" y="594">응답</text>
+        <use href="#response" x="-92" y="594"/>
+        <text x="-156" y="651">정답</text>
+        <g transform="translate(-92 651)" font-size="34" font-weight="700">
+          <text>B</text><text x="54">A</text><text class="correction" x="108">D</text>
+          <text x="162">D</text><text class="correction" x="216">C</text><text x="270">B</text>
+        </g>
+      </g>
+      <g transform="translate(-92 696)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#check"/><use href="#check" x="54"/><use href="#wrong" x="108"/>
+        <use href="#check" x="162"/><use href="#wrong" x="216"/><use href="#check" x="270"/>
+      </g>
+      <path d="M-216 736H216" class="line"/>
+      <text y="790" class="step">6문항 중 4개 정답</text>
+      <text class="caption" y="925">응답을 정답과 비교해</text>
+      <text class="caption" y="983">맞은 문항 수를 계산</text>
+    </g>
+
+    <g transform="translate(1694 0)">
+      <text class="label" y="334">저장소</text>
+      <text class="file" y="390">스프레드시트의 data 시트</text>
+      <rect class="outline" x="-224" y="465" width="448" height="345" rx="14"/>
+      <rect x="-220" y="469" width="440" height="70" rx="8" fill="#e7effd"/>
+      <rect x="-220" y="542" width="440" height="70" fill="#fff0df"/>
+      <path class="line" d="M-220 540H220M-220 614H220M-220 679H220M-220 744H220M-117 468V806M117 468V806"/>
+      <path class="line" d="M-78 540V806M-39 540V806M0 540V806M39 540V806M78 540V806"/>
+      <g font-size="28" font-weight="700">
+        <text x="-170" y="516">시각</text>
+        <text y="516">문항별 답</text>
+        <text x="170" y="516">정답 수</text>
+      </g>
+      <g font-size="30">
+        <text x="-170" y="588">10:12</text>
+        <text x="-97.5" y="588">B</text><text x="-58.5" y="588">A</text><text x="-19.5" y="588">C</text>
+        <text x="19.5" y="588">D</text><text x="58.5" y="588">A</text><text x="97.5" y="588">B</text>
+        <text class="correction" x="170" y="590" font-size="36">4</text>
+      </g>
+      <text class="caption" y="925">응답 시각, 문항별 답,</text>
+      <text class="caption" y="983">맞은 문항 수를 한 줄로 저장</text>
+    </g>
+
+    <g class="arrow" stroke="#3f5dae">
+      <path d="M550 573H741M713 549L741 573L713 597"/>
+      <path d="M1256 641H1430M1402 617L1430 641L1402 665"/>
+    </g>
+    <text class="step" x="646" y="525">답 6개</text>
+    <text class="step" x="1343" y="593">기록</text>
+    <path class="arrow" stroke="#d7671b" d="M741 719H550M578 695L550 719L578 743"/>
+    <text class="correction" x="646" y="673" font-size="34">결과와 해설</text>
+  </g>
+</svg>

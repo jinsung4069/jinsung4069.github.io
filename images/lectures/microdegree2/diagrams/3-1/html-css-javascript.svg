@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1125" viewBox="0 0 2000 1125" role="img" aria-labelledby="heading" aria-describedby="description">
+  <desc id="description">
+    HTML로 질문과 보기 네 개, ‘다음’ 버튼을 만듭니다.
+    CSS로 보기의 간격을 맞추고 버튼의 색과 크기를 정합니다.
+    JavaScript로 버튼을 눌렀을 때 보기를 선택했는지 확인합니다. 선택한 답이 없으면 ‘보기를 선택해 주세요.’라는 안내를 띄우고, 답이 있으면 다음 문항을 보여 줍니다.
+  </desc>
+  <style>
+    svg { font-family: "Freesentation 5 Medium", Freesentation, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; fill: #182439; font-weight: 500; text-rendering: geometricPrecision }
+    #heading { fill: white; font-weight: 700 }
+    .label { font-size: 42px; font-weight: 700; fill: #3557a8 }
+    .role { font-size: 39px; font-weight: 700 }
+    .caption { font-size: 35px; font-weight: 500 }
+    .frame { fill: white; stroke: #536683; stroke-width: 5 }
+    .choice { fill: white; stroke: #90a9d5; stroke-width: 3 }
+    .button { fill: white; font-size: 34px; font-weight: 700 }
+    .plus { fill: none; stroke: #3f5dae; stroke-width: 9; stroke-linecap: round }
+  </style>
+
+  <rect width="2000" height="1125" fill="white"/>
+  <path fill="#3f5dae" d="M0 0H1462L1398 132H0Z M0 1105H2000V1125H0Z"/>
+  <text id="heading" x="32" y="84" font-size="50" textLength="716" lengthAdjust="spacingAndGlyphs">8단계 HTML, CSS, JavaScript 비교</text>
+  <text x="102" y="217" font-size="42" textLength="925" lengthAdjust="spacingAndGlyphs">같은 ‘다음’ 버튼을 예로 들어 구조, 모양, 동작을 비교해 봅시다.</text>
+
+  <defs>
+    <g id="window">
+      <rect class="frame" width="506" height="426" rx="20"/>
+      <path d="M0 52H506" stroke="#a4b1c6" stroke-width="3"/>
+      <g fill="#8094b5">
+        <circle cx="30" cy="26" r="7"/><circle cx="55" cy="26" r="7"/><circle cx="80" cy="26" r="7"/>
+      </g>
+    </g>
+    <g id="radio">
+      <circle r="11" stroke="#66758a" stroke-width="3" fill="white"/>
+    </g>
+    <g id="choice">
+      <rect class="choice" width="210" height="61" rx="12"/>
+      <use href="#radio" x="30" y="31"/>
+    </g>
+    <g id="styled">
+      <use href="#window"/>
+      <text x="253" y="114" class="role">얼음이 녹으면?</text>
+      <use href="#choice" x="34" y="143"/><use href="#choice" x="262" y="143"/>
+      <use href="#choice" x="34" y="216"/><use href="#choice" x="262" y="216"/>
+      <g text-anchor="start" font-size="32">
+        <text x="92" y="185">수증기</text><text x="320" y="185">물</text>
+        <text x="92" y="258">눈</text><text x="320" y="258">우박</text>
+      </g>
+      <rect x="34" y="332" width="438" height="68" rx="11" fill="#3f5dae"/>
+      <text x="253" y="378" class="button">다음</text>
+    </g>
+  </defs>
+
+  <g text-anchor="middle" font-size="32">
+    <g transform="translate(98 0)">
+      <text class="label" x="253" y="319">HTML</text>
+      <text class="role" x="253" y="378">구조</text>
+      <g transform="translate(0 420)">
+        <use href="#window"/>
+        <g text-anchor="start">
+          <text x="33" y="113" font-weight="700" font-size="37">얼음이 녹으면?</text>
+          <use href="#radio" x="47" y="159"/><text x="75" y="170">수증기</text>
+          <use href="#radio" x="47" y="206"/><text x="75" y="217">물</text>
+          <use href="#radio" x="47" y="253"/><text x="75" y="264">눈</text>
+          <use href="#radio" x="47" y="300"/><text x="75" y="311">우박</text>
+        </g>
+        <rect x="34" y="340" width="116" height="56" rx="4" fill="#efefef" stroke="#747c87" stroke-width="3"/>
+        <text x="92" y="379">다음</text>
+      </g>
+      <text class="caption" x="253" y="935">질문과 보기 네 개,</text>
+      <text class="caption" x="253" y="989">‘다음’ 버튼 만들기</text>
+    </g>
+
+    <path class="plus" d="M649 633H702M675.5 606.5V659.5"/>
+    <g transform="translate(747 0)">
+      <text class="label" x="253" y="319">CSS</text>
+      <text class="role" x="253" y="378">모양</text>
+      <use href="#styled" y="420"/>
+      <text class="caption" x="253" y="935">보기의 간격을 맞추고</text>
+      <text class="caption" x="253" y="989">버튼의 색과 크기 정하기</text>
+    </g>
+
+    <path class="plus" d="M1298 633H1351M1324.5 606.5V659.5"/>
+    <g transform="translate(1396 0)">
+      <text class="label" x="253" y="319">JavaScript</text>
+      <text class="role" x="253" y="378">동작</text>
+      <use href="#styled" y="420"/>
+      <text x="253" y="736" font-size="31" font-weight="700" fill="#ae420e">보기를 선택해 주세요.</text>
+      <g transform="translate(378 787)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-26 0H-42M-19 -19L-31 -31M0 -26V-42M19 -19L31 -31M26 0H42" stroke="#f9b460" stroke-width="6"/>
+        <path d="M0 0L5 73L24 54L43 86L61 76L42 45L69 42Z" fill="#172d55" stroke="white" stroke-width="5"/>
+      </g>
+      <text class="caption" x="253" y="935">답을 고르지 않고 ‘다음’을 누르면</text>
+      <text class="caption" x="253" y="989">안내 문구 보여 주기</text>
+    </g>
+  </g>
+</svg>
