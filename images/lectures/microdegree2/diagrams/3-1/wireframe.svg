@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1125" viewBox="0 0 2000 1125" role="img" aria-labelledby="heading" aria-describedby="description">
+  <desc id="description">
+    시작 화면에서 단원 이름과 문항 수를 확인하고 ‘시작하기’를 누릅니다.
+    문항 화면에서 네 보기 중 하나를 고르고 ‘다음’을 누릅니다. 마지막 문항에서는 여섯 문항의 답을 제출합니다.
+    결과 화면에서 맞은 문항 수와 해설을 확인합니다. ‘다시 하기’를 누르면 시작 화면으로 돌아갑니다.
+  </desc>
+  <style>
+    svg { font-family: "Freesentation 5 Medium", Freesentation, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; fill: #182439; font-weight: 500; text-rendering: geometricPrecision }
+    #heading { fill: white; font-weight: 700 }
+    .label { font-size: 42px; font-weight: 700; fill: #3557a8 }
+    .frame { fill: white; stroke: #465469; stroke-width: 4 }
+    .guide { fill: none; stroke: #8994a3; stroke-width: 3 }
+    .action { fill: white; font-weight: 700; font-size: 35px }
+    .strong { font-size: 39px; font-weight: 700 }
+    .flow { fill: none; stroke: #d7671b; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round }
+    .note { font-size: 33px; fill: #a6470d; font-weight: 700 }
+  </style>
+
+  <rect width="2000" height="1125" fill="white"/>
+  <path fill="#3f5dae" d="M0 0H1462L1398 132H0Z M0 1105H2000V1125H0Z"/>
+  <text id="heading" x="32" y="84" font-size="50" textLength="438" lengthAdjust="spacingAndGlyphs">6단계 와이어프레임 예시</text>
+  <text x="102" y="217" font-size="42" textLength="1135" lengthAdjust="spacingAndGlyphs">와이어프레임은 화면에 무엇을 어디에 놓을지 선과 상자로 그린 밑그림입니다.</text>
+
+  <defs>
+    <g id="window">
+      <rect class="frame" width="484" height="580" rx="20"/>
+      <path class="guide" d="M0 54H484"/>
+      <g fill="#8791a0">
+        <circle cx="30" cy="27" r="7"/><circle cx="54" cy="27" r="7"/><circle cx="78" cy="27" r="7"/>
+      </g>
+      <rect x="36" y="473" width="412" height="75" rx="10" fill="#425063"/>
+    </g>
+    <g id="answer">
+      <rect width="410" height="60" rx="9" class="guide"/>
+      <circle cx="31" cy="30" r="12" class="guide"/>
+    </g>
+    <path id="right" class="flow" d="M0 0H110M88 -20L110 0L88 20"/>
+    <path id="check" d="M-13 0L-4 10L14 -12"/>
+    <path id="wrong" d="M-11 -11L11 11M-11 11L11 -11"/>
+  </defs>
+
+  <g text-anchor="middle" font-size="34">
+    <g transform="translate(96 350)">
+      <text class="label" x="242" y="-39">시작 화면</text>
+      <use href="#window"/>
+      <rect x="94" y="99" width="296" height="160" rx="4" fill="#f5f6f8" stroke="#8994a3" stroke-width="3"/>
+      <path class="guide" d="M94 99L390 259M94 259L390 99"/>
+      <text class="strong" x="242" y="335">물의 상태 변화</text>
+      <text x="242" y="393">6문항을 풀어 보세요.</text>
+      <text class="action" x="242" y="523">시작하기</text>
+    </g>
+
+    <g transform="translate(758 350)">
+      <text class="label" x="242" y="-39">문항 화면</text>
+      <use href="#window"/>
+      <text x="412" y="39" font-size="29">1 / 6</text>
+      <text class="strong" x="242" y="124">얼음이 녹으면?</text>
+      <use href="#answer" x="37" y="163"/>
+      <rect x="37" y="237" width="410" height="60" rx="9" fill="#e9edf2" stroke="#425063" stroke-width="4"/>
+      <circle cx="68" cy="267" r="13" fill="white" stroke="#425063" stroke-width="3"/>
+      <circle cx="68" cy="267" r="7" fill="#425063"/>
+      <use href="#answer" x="37" y="311"/>
+      <use href="#answer" x="37" y="385"/>
+      <g text-anchor="start" font-size="32">
+        <text x="103" y="204">A. 수증기</text>
+        <text x="103" y="278" font-weight="700">B. 물</text>
+        <text x="103" y="352">C. 눈</text>
+        <text x="103" y="426">D. 우박</text>
+      </g>
+      <text class="action" x="242" y="523">다음</text>
+    </g>
+
+    <g transform="translate(1420 350)">
+      <text class="label" x="242" y="-39">결과 화면</text>
+      <use href="#window"/>
+      <text class="strong" x="242" y="142">6문항 중 4개 정답</text>
+      <g fill="none" stroke="#425063" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 210)">
+        <use href="#check" x="77"/><use href="#check" x="143"/><use href="#wrong" x="209"/>
+        <use href="#check" x="275"/><use href="#wrong" x="341"/><use href="#check" x="407"/>
+      </g>
+      <path class="guide" stroke-dasharray="8 8" d="M38 262H446"/>
+      <text x="242" y="333" font-weight="700">1번 해설</text>
+      <text x="242" y="395">얼음이 녹으면 물이 돼요.</text>
+      <text class="action" x="242" y="523">다시 하기</text>
+    </g>
+
+    <use href="#right" x="614" y="644"/>
+    <use href="#right" x="1276" y="644"/>
+    <text class="note" x="669" y="609">시작</text>
+    <text class="note" x="1331" y="609">제출</text>
+    <path class="flow" d="M1662 950V1000Q1662 1020 1642 1020H1100M900 1020H358Q338 1020 338 1000V950M318 972L338 950L358 972"/>
+    <text class="note" x="1000" y="1032">처음으로</text>
+  </g>
+</svg>
