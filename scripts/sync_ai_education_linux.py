@@ -13,6 +13,7 @@ import argparse, hashlib, io, json, posixpath, re, shutil, subprocess
 from lxml import etree as ET
 from PIL import Image, ImageFont
 import pymupdf as fitz
+from lecture_sources import clean_source_text
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
@@ -33,7 +34,16 @@ LECTURE10_TITLES = {
 }
 
 # lab: (insert after original slide number, lab id, title, intro)
+# clean_sources: drop citations to reused lecture decks from the web copy.
 CHAPTERS = {
+    '1': dict(number=1, title='인공지능 사회와 인공지능 교육 동향', version='2026-12-28', clean_sources=True,
+              titles={1: 'Chapter 1 인공지능 사회와 인공지능 교육 동향', 4: '01 사회 변화와 AI', 16: '02 생활 속 인공지능',
+                      23: '03 AI 교육 동향과 교사의 역할', 30: '04 AI의 개념과 발전 과정'}, labs=[
+        (7, 'automation', '자동화와 AI, 판단 기준 찾아보기', '학생 직접 체험'),
+        (13, 'tasks', '일 하나를 여러 과업으로 나누기', '학생 직접 체험'),
+        (18, 'recommendation', '추천 기준을 바꾸면 무엇이 보일까요?', '학생 직접 체험'),
+        (22, 'evidence', 'AI 응답, 근거를 확인해 보기', '학생 직접 체험'),
+    ]),
     '6': dict(number=6, title='인공지능과 데이터과학', version='v2', titles={1: '인공지능과 데이터과학'}, labs=[
         (39, 'clean', '정제 결정 연습', '실제 자료의 문제 행을 보고 처리 방법과 근거를 고릅니다.'),
         (40, 'chart', '질문에 맞는 그래프 고르기', '질문을 읽고 알맞은 그래프와 이유를 확인합니다.'),
@@ -198,6 +208,25 @@ def transparent_copy(source, target, parts):
             zout.writestr(item, data)
 
 
+def cleaned_copy(source, target, parts):
+    """Copy the PPTX without citations to reused lecture decks."""
+    with ZipFile(source) as zin, ZipFile(target, 'w') as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename in parts:
+                xml = ET.fromstring(data)
+                for p in xml.iter(A + 'p'):
+                    texts = [t for t in p.iter(A + 't') if t.text]
+                    before = ''.join(t.text for t in texts)
+                    after = clean_source_text(before)
+                    if texts and after != before:
+                        texts[0].text = after
+                        for t in texts[1:]:
+                            t.text = ''
+                data = ET.tostring(xml, xml_declaration=True, encoding='UTF-8', standalone=True)
+            zout.writestr(item, data)
+
+
 WEIGHTS = {'1': 'Thin', '2': 'ExtraLight', '3': 'Light', '4': 'Regular', '5': 'Medium',
            '6': 'SemiBold', '7': 'Bold', '8': 'ExtraBold', '9': 'Black'}
 
@@ -289,11 +318,15 @@ def main():
         shutil.rmtree(folder)
     folder.mkdir(parents=True, exist_ok=True)
 
-    full_src = work / 'full.pptx'; shutil.copy2(source, full_src)
     with ZipFile(source) as z:
         parts = ordered_parts(z)
+    full_src = work / 'full.pptx'
+    if cfg.get('clean_sources'):
+        cleaned_copy(source, full_src, set(parts))
+    else:
+        shutil.copy2(source, full_src)
     bg_src = work / 'background.pptx'
-    transparent_copy(source, bg_src, set(parts))
+    transparent_copy(full_src, bg_src, set(parts))
     to_pdf = powerpoint_pdf if args.engine == 'powerpoint' else soffice_pdf
     full_pdf, bg_pdf = fitz.open(to_pdf(full_src, work)), fitz.open(to_pdf(bg_src, work))
     assert len(full_pdf) == len(bg_pdf) == len(parts)
@@ -301,7 +334,7 @@ def main():
 
     data = dict(number=cfg['number'], title=cfg['title'], course='AI교육의 이해 / 언플러그드AI교육',
                 width=round(width, 3), height=round(height, 3), sourceVersion=cfg['version'], sourceSha256=sha, slides=[])
-    with ZipFile(source) as z:
+    with ZipFile(full_src) as z:
         for number, part in enumerate(parts, 1):
             xml = ET.fromstring(z.read(part))
             rel = rels(z, part)
@@ -342,7 +375,7 @@ def main():
                                        links=list(dict.fromkeys(links)), background='/' + bg.relative_to(ROOT).as_posix()))
             for after, lab, lab_title, intro in cfg['labs']:
                 if after == number:
-                    data['slides'].append(dict(kind='lab', lab=lab, sourceAfter=after, title=lab_title,
+                    data['slides'].append(dict(kind='lab', lab=lab, labId=lab, sourceAfter=after, title=lab_title,
                                                text=[lab_title, intro], pictures=[], links=[]))
     assert hashlib.sha256(source.read_bytes()).hexdigest() == sha
     (ROOT / f'data/lectures/ai-education/{args.chapter}.json').write_text(
