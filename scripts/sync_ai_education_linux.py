@@ -37,12 +37,12 @@ LECTURE10_TITLES = {
 # clean_sources: drop citations to reused lecture decks from the web copy.
 CHAPTERS = {
     '1': dict(number=1, title='인공지능 사회와 인공지능 교육 동향', version='2026-12-28', clean_sources=True,
-              titles={1: 'Chapter 1 인공지능 사회와 인공지능 교육 동향', 4: '01 사회 변화와 AI', 16: '02 생활 속 인공지능',
-                      23: '03 AI 교육 동향과 교사의 역할', 30: '04 AI의 개념과 발전 과정'}, labs=[
+              titles={1: 'Chapter 1 인공지능 사회와 인공지능 교육 동향', 4: '01 사회 변화와 AI', 17: '02 생활 속 인공지능',
+                      26: '03 AI 교육 동향과 교사의 역할', 34: '04 AI의 개념과 발전 과정'}, labs=[
         (7, 'automation', '자동화와 AI, 판단 기준 찾아보기', '학생 직접 체험'),
-        (13, 'tasks', '일 하나를 여러 과업으로 나누기', '학생 직접 체험'),
-        (18, 'recommendation', '추천 기준을 바꾸면 무엇이 보일까요?', '학생 직접 체험'),
-        (22, 'evidence', 'AI 응답, 근거를 확인해 보기', '학생 직접 체험'),
+        (14, 'tasks', '일 하나를 여러 과업으로 나누기', '학생 직접 체험'),
+        (20, 'recommendation', '추천 기준을 바꾸면 무엇이 보일까요?', '학생 직접 체험'),
+        (25, 'evidence', 'AI 응답, 근거를 확인해 보기', '학생 직접 체험'),
     ]),
     '6': dict(number=6, title='인공지능과 데이터과학', version='v2', titles={1: '인공지능과 데이터과학'}, labs=[
         (39, 'clean', '정제 결정 연습', '실제 자료의 문제 행을 보고 처리 방법과 근거를 고릅니다.'),
