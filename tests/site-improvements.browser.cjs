@@ -7,9 +7,10 @@ const base=process.argv[2]||'http://127.0.0.1:8772';
  const browser=await chromium.launch({headless:true,...(process.env.PW_CHANNEL==='none'?{}:{channel:process.env.PW_CHANNEL||'msedge'})});
  let passed=0;
  async function scenario(name,fn){const context=await browser.newContext({viewport:{width:1440,height:1000},colorScheme:'light'});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));try{await fn(page,context);assert.deepEqual(errors,[]);console.log('PASS',name);passed++}finally{await context.close()}}
+ // Check the settled design, not the transient opacity or offset of the existing entrance animations.
+ const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await Promise.allSettled(document.getAnimations().filter(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished))});
  async function audit(page,selector){
-  // Check the settled design, not the transient opacity of the existing entrance animation.
-  await page.evaluate(async()=>{await document.fonts.ready;await Promise.allSettled(document.getAnimations().filter(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished))});
+  await settle(page);
   let builder=new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']);if(selector)builder=builder.include(selector);const result=await builder.analyze();assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,reason:n.failureSummary}))})),[]);
  }
  try{
@@ -63,7 +64,7 @@ const base=process.argv[2]||'http://127.0.0.1:8772';
    if(name==='microrobot'){await p.getByRole('button',{name:'정답 보기',exact:true}).click();assert(await p.getByRole('button',{name:'다음 라운드',exact:true}).isVisible());}
    if(name==='stackburger'){await p.getByRole('button',{name:'게임 시작하기',exact:true}).click();await p.getByRole('button',{name:'게임 시작',exact:true}).click();await p.getByRole('button',{name:'카드 뽑기',exact:true}).click();assert(await p.getByRole('button',{name:'다음 차례',exact:true}).isEnabled());}
    assert(!requests.some(u=>/babel|cdn.tailwindcss|react.development/.test(u)));
-   for(const width of [390,820,1440]){await p.setViewportSize({width,height:900});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' horizontal overflow '+width);}
+   for(const width of [390,820,1440]){await p.setViewportSize({width,height:900});await settle(p);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' horizontal overflow '+width);}
   });
   for(const name of ['microrobot','stackburger']){const size=fs.statSync(`assets/site/${name}.js`).size;assert(size<210000,`${name}: JS budget 210 KB`)}
   console.log(JSON.stringify({passed,productionBundleBudget:'210 KB per game'}));
