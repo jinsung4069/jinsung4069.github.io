@@ -272,7 +272,7 @@ Chapter 1과 Chapter 3의 원본 그림도 누르거나 Enter로 열어 크게 �
 
 ## 2026-12-29 Chapter 2 인공지능 이해 추가
 
-새로 만든 Chapter 2 강의교안 v1(54장, SHA256 223e34160dc458d0fa4bad326086e85f1ecf2d6cc250ff16c545ce6ce9931f84)을 `scripts/sync_ai_education_linux.py --chapter 2 --engine powerpoint`로 변환하고 활동 6쪽을 넣었다. 모두 60쪽이다. 1장과 3장 아래쪽의 다른 강의 링크는 2장으로 연결했다.
+새로 만든 Chapter 2 강의교안 v1(54장, SHA256 ae01c93d0e637e51494b2433ede54063cfdc32eb26570c3cd6300a0a16294e5a)을 `scripts/sync_ai_education_linux.py --chapter 2 --engine powerpoint`로 변환하고 활동 6쪽을 넣었다. 모두 60쪽이다. 1장과 3장 아래쪽의 다른 강의 링크는 2장으로 연결했다.
 
 | 쪽 | 활동 | 내용 |
 | --- | --- | --- |
