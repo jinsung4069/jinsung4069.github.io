@@ -44,6 +44,16 @@ CHAPTERS = {
         (20, 'recommendation', '추천 기준을 바꾸면 무엇이 보일까요?', '학생 직접 체험'),
         (25, 'evidence', 'AI 응답, 근거를 확인해 보기', '학생 직접 체험'),
     ]),
+    '2': dict(number=2, title='인공지능 이해', version='v1',
+              titles={1: 'Chapter 2 인공지능 이해', 4: '01 인공지능의 이해', 12: '02 인공지능과 머신러닝, 딥러닝의 관계',
+                      29: '03 인공지능의 활용 분야', 37: '04 인공지능의 한계', 47: '05 실습과 사례 분석'}, labs=[
+        (11, 'functions', '서비스에 쓰인 기능 찾기', '서비스마다 주로 쓰인 기능을 고르고 자동문이 인공지능에 속하는지 판단합니다.'),
+        (22, 'neuron', '인공 뉴런으로 소풍 결정하기', '입력과 가중치, 임계값을 바꾸며 출력이 언제 달라지는지 확인합니다.'),
+        (28, 'relation', '포함 관계로 사례 구분하기', '데이터로 학습하는지, 여러 층의 신경망을 쓰는지 차례로 판단해 사례를 구분합니다.'),
+        (34, 'threshold', '불량 판정 기준값 정하기', '기준값을 움직이며 놓친 불량과 재검사할 정상 제품의 수를 비교합니다.'),
+        (51, 'case', '활용 사례 분석표 작성하기', '관심 있는 서비스나 연구를 입력, 결과, 사람의 역할로 나누어 분석합니다.'),
+        (53, 'quiz', '형성평가 답안 작성하기', '문항마다 답을 쓴 뒤 예시 답안과 비교합니다.'),
+    ]),
     '6': dict(number=6, title='인공지능과 데이터과학', version='v2', titles={1: '인공지능과 데이터과학'}, labs=[
         (39, 'clean', '정제 결정 연습', '실제 자료의 문제 행을 보고 처리 방법과 근거를 고릅니다.'),
         (40, 'chart', '질문에 맞는 그래프 고르기', '질문을 읽고 알맞은 그래프와 이유를 확인합니다.'),
@@ -161,6 +171,25 @@ def chart_boxes(xml):
     return boxes
 
 
+def text_boxes(xml):
+    """Frame and text (without spaces) of each text box, to tell labels laid over a chart from the chart's own."""
+    boxes = []
+    for sp in xml.find('p:cSld/p:spTree', NS).findall('p:sp', NS):
+        off, ext = sp.find('p:spPr/a:xfrm/a:off', NS), sp.find('p:spPr/a:xfrm/a:ext', NS)
+        text = re.sub(r'\s', '', ''.join(t.text or '' for t in sp.iter(A + 't')))
+        if off is not None and ext is not None and text:
+            x, y = int(off.get('x')) / EMU, int(off.get('y')) / EMU
+            boxes.append((x, y, x + int(ext.get('cx')) / EMU, y + int(ext.get('cy')) / EMU, text))
+    return boxes
+
+
+def drawn_by_chart(run, charts, labels):
+    x, y = run['x'] + run['w'] / 2, run['y'] + run['h'] / 2
+    text = re.sub(r'\s', '', run['text'])
+    return (any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in charts)
+            and not any(x0 <= x <= x1 and y0 <= y <= y1 and text in label for x0, y0, x1, y1, label in labels))
+
+
 def rotated_text(node):
     """Vertical or rotated text stays in the rendered background instead of HTML runs."""
     while node is not None and node.tag != P + 'sp':
@@ -189,6 +218,8 @@ def transparent_copy(source, target, parts):
                         clr = ET.SubElement(fill, A + 'srgbClr', val='FFFFFF')
                         ET.SubElement(clr, A + 'alpha', val='0')
                         rpr.insert(1 if rpr.find(A + 'ln') is not None else 0, fill)
+                for link in [e for e in xml.iter(A + 'hlinkClick') if e.getparent().tag == A + 'rPr']:
+                    link.getparent().remove(link)  # PowerPoint draws linked text in the theme colour, even when it is transparent
                 for r in xml.iter(A + 'r'):
                     if r.find(A + 'rPr') is None and not rotated_text(r):
                         rpr = ET.Element(A + 'rPr')
@@ -245,7 +276,7 @@ def page_runs(page):
                 continue
             for span in line['spans']:
                 text = span['text']
-                if not text.strip():
+                if not text.strip() or span['size'] < 3:  # PowerPoint writes a linked picture's alt text as 1pt text
                     continue
                 x0, y0, x1, y1 = span['bbox']
                 c = span['color']
@@ -287,7 +318,7 @@ def restore_spacing(runs, texts):
         prefix, body = re.match(r'(\d+\.\s*)?(.*)', run['text'], re.S).groups()
         for lead, text in (('', run['text']), (prefix or '', body)):
             chars = [ch for ch in text if not ch.isspace()]
-            pattern = r'\s{0,3}'.join(re.escape(ch) for ch in chars)  # a line can span several PPTX runs
+            pattern = r'\s*'.join(re.escape(ch) for ch in chars)  # a line can span several PPTX runs or hold a wide blank
             m = re.search(pattern, source) if chars else None
             if m:
                 run['text'] = lead + re.sub(r'\s', ' ', m.group(0).replace('\n', ''))
@@ -367,9 +398,8 @@ def main():
             pix = bg_pdf[number - 1].get_pixmap(matrix=fitz.Matrix(2000 / width, 2000 / width), alpha=False)
             bg = folder / f'{number:03}-background.webp'
             Image.open(io.BytesIO(pix.tobytes('png'))).save(bg, format='WEBP', lossless=True)
-            boxes = chart_boxes(xml)
-            runs = [r for r in page_runs(full_pdf[number - 1])
-                    if not any(x0 <= r['x'] + r['w'] / 2 <= x1 and y0 <= r['y'] + r['h'] / 2 <= y1 for x0, y0, x1, y1 in boxes)]
+            charts, labels = chart_boxes(xml), text_boxes(xml)
+            runs = [r for r in page_runs(full_pdf[number - 1]) if not drawn_by_chart(r, charts, labels)]
             data['slides'].append(dict(title=title, sourceSlide=number, sourcePart=part, text=texts,
                                        runs=restore_spacing(runs, texts), pictures=pictures,
                                        links=list(dict.fromkeys(links)), background='/' + bg.relative_to(ROOT).as_posix()))

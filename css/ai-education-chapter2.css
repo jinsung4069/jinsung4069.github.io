@@ -1,0 +1,108 @@
+/* Chapter 2: activities. Reuses the Chapter 5 activity sheet styles. */
+[data-chapter="2"] .ce-lab{padding:0}
+[data-chapter="2"] .ce-lab::before{display:none}
+.c2{color-scheme:light} /* the sheet stays light in the dark theme, so its checkboxes do too */
+.c2 h3{margin:26px 0 10px;line-height:1.4}
+.c2 .ch5-panel{min-width:0}
+.c2 .ch5-panel h3{margin-top:0}
+.c2 p{line-height:1.55}
+.c2 button[aria-pressed=true]:disabled{opacity:1}
+.c2 .c2-main{background:#3e5dae;border-color:#3e5dae;color:#fff}
+.c2 .c2-main:disabled{background:#fff;color:#18345b;border-color:#aec4e5}
+.c2 .ch5-inline{align-items:center}
+.c2 .ch5-result.no{background:#fff3e2;border-color:#e2a45c}
+.c2 .ch5-field{margin-top:16px}
+.c2 input[type=text]{width:100%;box-sizing:border-box}
+.c2 table{min-width:0;margin:12px 0;font-size:18px}
+.c2 table :is(th,td,textarea){font-size:1em}
+.c2 table :is(th,td){color:#18345b}
+.c2 .ch5-result strong{font-size:20px;line-height:1.45}
+.c2 .ch5-result p{margin:6px 0 0;max-width:none}
+.c2 .ch5-panel>:last-child,.c2 .ch5-panel>.ch5-inline:last-child{margin-bottom:0}
+.c2-choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.c2-choices button{white-space:nowrap}
+
+/* 1. Functions */
+.c2-terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.c2-terms>div{background:#e5edfb;border-radius:12px;padding:12px 14px}
+.c2-terms dt{font-weight:800;font-size:19px;color:#2f4f92}
+.c2-terms dd{margin:4px 0 0;font-size:17px;line-height:1.45}
+.c2-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.c2-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c2-pair .ch5-field{margin-top:0}
+
+/* 2. Neuron */
+.c2-lean{align-items:start}
+.c2-neuron,.c2-plot{display:block;width:100%;height:auto;fill:#18345b}
+.c2-neuron text,.c2-plot text{font-family:Freesentation,sans-serif;font-weight:700}
+.c2-controls{display:grid;gap:6px}
+.c2-input{display:grid;grid-template-columns:6.4em 9em minmax(0,1fr);gap:6px 16px;align-items:center;font-size:18px}
+.c2 .c2-input button{width:100%;min-width:0;padding:9px 6px;white-space:nowrap}
+.c2 .c2-input label{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline;min-width:0}
+.c2 .c2-input input[type=range]{grid-column:1/-1;width:100%;min-width:0;margin:6px 0}
+.c2-input output{font-weight:800;color:#2f4f92}
+.c2 .c2-limit{grid-template-columns:minmax(0,1fr);border-top:1px solid #d5e0ef;padding-top:10px}
+.c2 .c2-records :is(th,td){text-align:center;padding:8px 6px}
+.c2-records tr.no td{background:#fff3e2}
+.c2-records tr.no td:last-child{font-weight:800;color:#a24b00}
+
+/* 3. Relation */
+.c2-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.c2-nest{position:sticky;top:12px}
+.c2-nest p{margin:0;font-size:17px;line-height:1.45}
+.c2-nest b{display:block;font-size:21px}
+.c2-a,.c2-b,.c2-c{border:2px solid #3e5dae;border-radius:18px;padding:14px 16px}
+.c2-a{background:#eaf0fb}
+.c2-b{background:#c7d3ee}
+.c2-c{background:#3e5dae;color:#fff}
+.c2-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;min-height:40px;margin:8px 0 10px;padding:0}
+.c2-chips li,.c2-no{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#18345b;color:#fff;font-size:18px;font-weight:800;line-height:1}
+.c2-c .c2-chips li{background:#fff;color:#18345b}
+.c2-chips li.no,.c2-c .c2-chips li.no{background:#f28c28;color:#1c1c1c}
+.c2-nest .c2-count{margin:12px 0 0;font-size:18px}
+.c2-list,.c2-quiz{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.c2 .c2-list h3,.c2 .c2-quiz h3{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:20px}
+.c2-no{font-size:16px;margin-top:-1px}
+.c2-ask{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:8px 0;font-size:18px}
+.c2-ask span{min-width:13.5em}
+.c2-ask button{min-width:5em}
+
+/* 4. Threshold */
+.c2 .c2-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 12px}
+.c2-metrics .no{background:#fff3e2}
+.c2-compare{max-width:760px;background:#fff}
+
+/* 5. Case sheet */
+.c2-form th:first-child{width:8.5em}
+.c2-form td:nth-child(2){width:32%}
+.c2-form textarea{display:block}
+.c2 .c2-stage{margin:0}
+.c2-stage button{padding:7px 12px}
+.c2 .c2-hint{margin:0 0 8px;font-size:17px;color:#2f4f92}
+.c2 textarea+.c2-hint{margin-top:10px}
+
+/* 6. Questions */
+.c2-keys{margin-top:12px!important}
+.c2-keys legend{font-weight:800;margin-bottom:6px;padding:0}
+.c2-keys .ch5-check{margin:6px 0}
+.c2-pages a{display:inline-block;padding:4px 10px;margin-left:4px;border-radius:8px;background:#e5edfb;color:#2f4f92}
+
+@media(max-width:1000px){.c2-terms{grid-template-columns:repeat(2,minmax(0,1fr))}.c2-cards,.c2-split,.c2 .c2-lean{grid-template-columns:minmax(0,1fr)}.c2-nest{position:static}}
+@media(max-width:700px){
+.c2-terms dd,.c2-nest p{font-size:16px}
+.c2 .ch5-result strong{font-size:17px}
+.c2-pair{grid-template-columns:minmax(0,1fr)}
+.c2-input{grid-template-columns:minmax(0,1fr) 9em}
+.c2-input label{grid-column:1/-1}
+.c2 table{font-size:16px}
+.c2 .c2-records :is(th,td){padding:7px 2px}
+.c2-ask span{flex-basis:100%;min-width:0}
+.c2-form,.c2-form tbody{display:block}
+.c2-form thead{display:none}
+.c2-form tr{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px;border-bottom:1px solid #d5e0ef}
+.c2 .c2-form :is(th,td){display:block;width:auto;border:0;padding:0;background:none}
+.c2-form td:nth-child(2)::before{content:"예시, "}
+.c2-form td:nth-child(2){color:#36557c}
+}
+.lecture-print-building [data-chapter="2"] .ce-lab{padding:0!important}
+.lecture-print-building .c2-nest{position:static}
