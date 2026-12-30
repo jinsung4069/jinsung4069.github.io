@@ -6,6 +6,7 @@ without top-level pictures. Pictures are copied byte for byte. The source PPTX i
 
 Usage: python scripts/sync_ai_education_linux.py --chapter 6 --source <pptx> --work-dir <tmp dir>
        add --engine powerpoint on Windows to export the PDFs with PowerPoint instead of LibreOffice.
+       add --engine uno (python3-uno) to export with LibreOffice without its gap between Hangul and Latin text.
 """
 from pathlib import Path
 from zipfile import ZipFile
@@ -53,6 +54,16 @@ CHAPTERS = {
         (34, 'threshold', '불량 판정 기준값 정하기', '기준값을 움직이며 놓친 불량과 재검사할 정상 제품의 수를 비교합니다.'),
         (51, 'case', '활용 사례 분석표 작성하기', '관심 있는 서비스나 연구를 입력, 결과, 사람의 역할로 나누어 분석합니다.'),
         (53, 'quiz', '형성평가 답안 작성하기', '문항마다 답을 쓴 뒤 예시 답안과 비교합니다.'),
+    ]),
+    '3': dict(number=3, title='인공지능 교육의 이해', version='v4',
+              titles={1: 'Chapter 3 인공지능 교육의 이해', 4: '01 AI 교육의 필요성', 8: '02 AI 교육의 관점',
+                      24: '03 교육과정과 AI 소양 기준', 37: '04 사례 분석과 수업 바꾸기', 48: '05 교사의 AI 역량'}, labs=[
+        (13, 'perspectives', '같은 AI 도구, 다른 학습 목표', '번역기를 쓰는 수업의 목표와 증거를 읽고 관점과 유형을 판단합니다.'),
+        (35, 'alignment', '목표와 활동, 평가 증거 연결하기', '수업 계획에서 학습 목표와 맞지 않는 부분을 골라 고칩니다.'),
+        (44, 'cases', '수업 사례의 관점 판단하기', '사례의 목표와 제출물을 읽고 관점을 고른 뒤 이유를 적습니다.'),
+        (47, 'idea', '나의 수업 아이디어 작성하기', '담당 교과와 학년을 정하고 목표, 증거, 활동의 순서로 적습니다.'),
+        (51, 'selfcheck', '나의 AI 역량 점검하기', '역량마다 지금의 단계를 고르고 근거가 되는 수업 경험을 적습니다.'),
+        (52, 'quiz', '형성평가 답안 작성하기', '문항마다 답을 쓴 뒤 예시 답안과 비교합니다.'),
     ]),
     '6': dict(number=6, title='인공지능과 데이터과학', version='v2', titles={1: '인공지능과 데이터과학'}, labs=[
         (39, 'clean', '정제 결정 연습', '실제 자료의 문제 행을 보고 처리 방법과 근거를 고릅니다.'),
@@ -157,6 +168,13 @@ def soffice_pdf(src, outdir):
     subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(outdir), str(src)],
                    check=True, capture_output=True, timeout=600)
     return outdir / (src.stem + '.pdf')
+
+
+def uno_pdf(src, outdir):
+    """LibreOffice through its Python bridge, without the gap it adds between Hangul and Latin text."""
+    from insert_ai_education_slides import export_pdfs  # needs python3-uno, so only this engine loads it
+    export_pdfs([src], outdir)
+    return src.with_suffix('.pdf')
 
 
 def chart_boxes(xml):
@@ -338,7 +356,7 @@ def main():
     ap.add_argument('--chapter', required=True, choices=sorted(CHAPTERS))
     ap.add_argument('--source', required=True, type=Path)
     ap.add_argument('--work-dir', required=True, type=Path)
-    ap.add_argument('--engine', choices=('soffice', 'powerpoint'), default='soffice')
+    ap.add_argument('--engine', choices=('soffice', 'uno', 'powerpoint'), default='soffice')
     args = ap.parse_args()
     source, work = args.source.resolve(), args.work_dir.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -358,7 +376,7 @@ def main():
         shutil.copy2(source, full_src)
     bg_src = work / 'background.pptx'
     transparent_copy(full_src, bg_src, set(parts))
-    to_pdf = powerpoint_pdf if args.engine == 'powerpoint' else soffice_pdf
+    to_pdf = {'soffice': soffice_pdf, 'uno': uno_pdf, 'powerpoint': powerpoint_pdf}[args.engine]
     full_pdf, bg_pdf = fitz.open(to_pdf(full_src, work)), fitz.open(to_pdf(bg_src, work))
     assert len(full_pdf) == len(bg_pdf) == len(parts)
     width, height = full_pdf[0].rect.width, full_pdf[0].rect.height
