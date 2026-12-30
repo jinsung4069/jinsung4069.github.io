@@ -1,4 +1,4 @@
-/* Chapter 2: activities. Reuses the Chapter 5 activity sheet styles. */
+/* Chapter 2: activities. Reuses the Chapter 5 activity sheet styles. Chapter 3 also uses the .c2 parts. */
 [data-chapter="2"] .ce-lab{padding:0}
 [data-chapter="2"] .ce-lab::before{display:none}
 .c2{color-scheme:light} /* the sheet stays light in the dark theme, so its checkboxes do too */

@@ -1,0 +1,48 @@
+/* Chapter 3: activities. Reuses the Chapter 5 activity sheet and the Chapter 2 cards, forms and questions (.c2). */
+[data-chapter="3"] .ce-lab{padding:0}
+[data-chapter="3"] .ce-lab::before{display:none}
+.c3-facts{display:grid;gap:4px;margin:0 0 12px;font-size:19px;line-height:1.5}
+.c3-facts>div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 10px}
+.c3-facts dt{font-weight:800;color:#2f4f92;white-space:nowrap}
+.c3-facts dd{margin:0}
+.c3-ask{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 10px;align-items:baseline;font-size:19px}
+.c3-ask>span{font-weight:800;color:#2f4f92}
+.c3-ask .c2-choices{margin:6px 0}
+.c3 .ch5-inline:has(+.ch5-inline){margin-bottom:0}
+.c3 .c3-count{margin:16px 0 0;font-size:18px}
+
+/* 2. Plans */
+.c3-plans{list-style:none;display:grid;gap:14px;margin:0;padding:0}
+.c3 .c3-plans h3{display:flex;gap:10px;align-items:start;font-size:20px}
+.c3 .c3-goal{margin:0 0 10px;font-size:19px}
+.c3-goal b{margin-right:12px;color:#2f4f92}
+.c3-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.c3 .c3-parts button{display:grid;gap:4px;align-content:start;padding:12px 14px;text-align:left;white-space:normal;line-height:1.45;font-size:18px}
+.c3-parts b{color:#2f4f92}
+.c3 .c3-parts button:disabled{opacity:1;color:#18345b;background:#fff}
+.c3 .c3-parts button[aria-pressed=true]{background:#e5edfb;border-color:#3e5dae;color:#18345b}
+.c3 .c3-parts button[data-odd=found]{background:#fff3e2;border:2px solid #d98324}
+.c3 .c3-parts button[data-odd=fixed]{background:#e1f5ee;border:2px solid #3b8a6e}
+.c3-parts button[data-odd=found] b{color:#a24b00}
+.c3-parts button[data-odd=fixed] b{color:#1f6b50}
+.c3 .c3-next{margin:14px 0 8px;font-size:18px}
+.c3-fixes{display:grid;gap:8px}
+.c3 :is(.c3-parts,.c3-fixes) button,.c3 :is(.c3-parts,.c3-fixes) button *{text-wrap-style:pretty}
+.c3 .c3-fixes button{text-align:left;white-space:normal;line-height:1.45;padding:10px 14px;font-size:18px}
+
+/* 5. Competencies */
+.c3-skills{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.c3 .c3-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c3 .c2-list h3+p{margin:0 0 6px}
+
+@media(max-width:1000px){.c3-parts,.c3-skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.c3-facts,.c3-ask{font-size:17px}
+.c3 .ch5-intro,.c3 p{font-size:16px}
+.c3-ask{grid-template-columns:minmax(0,1fr)}
+.c3 .c3-goal b{display:block}
+.c3 .c3-steps{grid-template-columns:minmax(0,1fr)}
+.c3-steps>div{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.c3-steps dd{margin:0}
+}
+.lecture-print-building [data-chapter="3"] .ce-lab{padding:0!important}
