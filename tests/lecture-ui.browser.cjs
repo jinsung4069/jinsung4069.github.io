@@ -67,6 +67,7 @@ function htmlFiles(folder){return fs.readdirSync(folder,{withFileTypes:true}).fl
     await page.locator('#ce-fullscreen,#fullscreenButton').click();await page.waitForFunction(()=>!!document.fullscreenElement);await geometry(deck+' fullscreen');await page.locator('#ce-next,#next').click();assert.equal(await page.locator('#ce-page-label').innerText(),`3 / ${await page.locator('#ce-page,#pageNumber').getAttribute('max')}`);await page.evaluate(()=>document.exitFullscreen());
     for(const theme of ['light','dark']){
      await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+     await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{}))));
      const audit=await new AxeBuilder({page}).include('.lecture-tools').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
      assert.deepEqual(audit.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],deck+' '+theme+' tools accessibility');
      await page.keyboard.press('Escape');
