@@ -294,7 +294,7 @@ Chapter 1과 Chapter 3의 원본 그림도 누르거나 Enter로 열어 크게 �
 
 ## 2026-12-30 Chapter 3 v4 보완
 
-3장을 보완한 강의교안 v4(53장, SHA256 e94a992a7a3939ea3a5c67afa1af4451734dd3da3518944074053ae8821c4661)를 `scripts/sync_ai_education_linux.py --chapter 3 --engine uno`로 변환하고 활동 6쪽을 넣었다. 모두 59쪽이다. 이전 웹 강의는 v3 46장에 활동 3쪽을 넣은 49쪽이었다. 위의 슬라이드 대응 표에서 3장 부분은 v3 기준이다. 아래의 쪽 번호는 웹 기준이다.
+3장을 보완한 강의교안 v4(53장, SHA256 cb8a020594cde69ecce80e9f58b5640f9090105bce1a9cce2d43f6883f0e5240)를 `scripts/sync_ai_education_linux.py --chapter 3 --engine uno`로 변환하고 활동 6쪽을 넣었다. 모두 59쪽이다. 이전 웹 강의는 v3 46장에 활동 3쪽을 넣은 49쪽이었다. 위의 슬라이드 대응 표에서 3장 부분은 v3 기준이다. 아래의 쪽 번호는 웹 기준이다.
 
 | 쪽 | 활동 | 내용 |
 | --- | --- | --- |
