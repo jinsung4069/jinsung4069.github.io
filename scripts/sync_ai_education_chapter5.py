@@ -67,7 +67,7 @@ def main():
             assert len(parts) == 52
             pres = app.Presentations.Open(str(copy), ReadOnly=False, Untitled=False, WithWindow=False)
             try:
-                data = dict(number=5, title='인공지능 윤리', course='AI교육의 이해 / 언플러그드AI교육',
+                data = dict(number=5, title='인공지능 윤리', course='AI교육의 이해',
                     width=pres.PageSetup.SlideWidth, height=pres.PageSetup.SlideHeight,
                     sourceVersion='v1', sourceSha256=sha, slides=[])
                 for number, part in enumerate(parts, 1):

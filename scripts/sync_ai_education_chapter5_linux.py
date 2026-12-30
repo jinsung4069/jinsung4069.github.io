@@ -183,7 +183,7 @@ def main():
     assert len(full_pdf) == len(bg_pdf) == len(parts)
     width, height = full_pdf[0].rect.width, full_pdf[0].rect.height
 
-    data = dict(number=5, title='인공지능 윤리', course='AI교육의 이해 / 언플러그드AI교육',
+    data = dict(number=5, title='인공지능 윤리', course='AI교육의 이해',
                 width=round(width, 3), height=round(height, 3), sourceVersion='v4', sourceSha256=sha, slides=[])
     with ZipFile(source) as z:
         for number, part in enumerate(parts, 1):

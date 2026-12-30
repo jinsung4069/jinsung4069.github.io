@@ -12,7 +12,7 @@
  const select=(key,label,xs,value)=>`<label class="ch5-field">${label}<select data-select="${key}">${options(['',...xs],value)}</select></label>`;
  const metrics=items=>`<div class="ch5-metrics">${items.map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('')}</div>`;
  const COLAB=name=>`https://colab.research.google.com/github/jinsung4069/jinsung4069.github.io/blob/main/data/lectures/${name}.ipynb`;
- function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({course:'AI교육의 이해 / 언플러그드AI교육',chapter:NAMES[CH],...state},null,2)],{type:'application/json'}));a.download=`${NAMES[CH].replace(/\s/g,'')}_활동기록.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({course:'AI교육의 이해',chapter:NAMES[CH],...state},null,2)],{type:'application/json'}));a.download=`${NAMES[CH].replace(/\s/g,'')}_활동기록.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  function shell(root,s,intro,html){root.innerHTML=`<div class="ch5-sheet"><h2>${esc(s.title)}</h2>${intro?`<p class="ch5-intro">${intro}</p>`:''}${html}<div class="ch5-footer"><p data-save-status>기록은 이 탭에 저장됩니다. 탭을 닫기 전에 내려받으세요.</p><button type="button" data-download>기록 내려받기</button></div></div>`;root.querySelector('[data-download]').onclick=download}
  function bind(root,d,after=()=>{}){root.querySelectorAll('[data-field]').forEach(e=>e.oninput=()=>{d[e.dataset.field]=e.value;save();after()});root.querySelectorAll('[data-select]').forEach(e=>e.onchange=()=>{d[e.dataset.select]=e.value;save();after()})}
 

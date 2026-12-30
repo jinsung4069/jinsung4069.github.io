@@ -10,7 +10,7 @@
  const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(state))}catch{document.querySelectorAll('[data-save-status]').forEach(e=>e.textContent='자동 저장을 사용할 수 없습니다. 기록 파일을 내려받으세요.')}};
  const field=(key,label,value='',hint='')=>`<label class="ch5-field">${label}<textarea data-field="${key}" rows="2" placeholder="${esc(hint)}">${esc(value)}</textarea></label>`;
  const metrics=items=>`<div class="ch5-metrics">${items.map(([k,v])=>`<div><span>${k}</span><strong ${v}></strong></div>`).join('')}</div>`;
- function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({course:'AI교육의 이해 / 언플러그드AI교육',lecture:NAME,...state},null,2)],{type:'application/json'}));a.download='피지컬AI교육사례와인공지능융합교육_활동기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({course:'AI교육의 이해',lecture:NAME,...state},null,2)],{type:'application/json'}));a.download='피지컬AI교육사례와인공지능융합교육_활동기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  function shell(root,s,intro,html){root.innerHTML=`<div class="ch5-sheet l11"><h2>${esc(s.title)}</h2>${intro?`<p class="ch5-intro">${intro}</p>`:''}${html}<div class="ch5-footer"><p data-save-status>기록은 이 탭에 저장됩니다. 탭을 닫기 전에 내려받으세요.</p><button type="button" data-download>기록 내려받기</button></div></div>`;root.querySelector('[data-download]').onclick=download}
  function bind(root,d,after=()=>{}){root.querySelectorAll('[data-field]').forEach(e=>e.oninput=()=>{d[e.dataset.field]=e.value;save();after()})}
  /* One animation loop at a time. It stops when the activity leaves the screen. */
