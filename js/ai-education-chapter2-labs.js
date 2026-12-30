@@ -239,7 +239,7 @@
 
  /* ---------- Records as a text file that opens in any editor ---------- */
  function report(){
-  const out=['AI교육의 이해 / 언플러그드AI교육','Chapter 2 인공지능 이해, 활동 기록'],add=(title,rows)=>{const r=rows.filter(Boolean);if(r.length)out.push('',title,...r)},row=(l,v)=>text(v)?`- ${l}: ${text(v)}`:'';
+  const out=['AI교육의 이해','Chapter 2 인공지능 이해, 활동 기록'],add=(title,rows)=>{const r=rows.filter(Boolean);if(r.length)out.push('',title,...r)},row=(l,v)=>text(v)?`- ${l}: ${text(v)}`:'';
   const f=state.functions,n=state.neuron,r=state.relation,t=state.threshold,c=state.case,q=state.quiz;
   if(f)add('서비스에 쓰인 기능 찾기',[...SERVICES.map(([k,name])=>{const p=f.pick[k]||[];return p.length||text(f[`${k}-in`])||text(f[`${k}-out`])?`- ${name}: 입력 ${text(f[`${k}-in`])||'-'}, 결과 ${text(f[`${k}-out`])||'-'}, 기능 ${p.join(', ')||'-'}`:''}),row('자동문',f.door),row('판단한 이유',f.doorWhy)]);
   if(n&&(n.steps||text(n.why)))add('인공 뉴런으로 소풍 결정하기',[`- 가중치: ${INPUTS.map(([l],i)=>`${l} ${tenth(n.w[i])}`).join(', ')}`,`- 임계값: ${tenth(n.t)}, 가중치 조정 ${n.steps}회`,row('달라진 가중치와 그 이유',n.why)]);

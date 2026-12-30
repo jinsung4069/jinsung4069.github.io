@@ -9,7 +9,7 @@
  const options=(xs,v)=>xs.map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(x||'선택')}</option>`).join('');
  const field=(key,label,value='',hint='')=>`<label class="ch5-field">${label}<textarea data-field="${key}" rows="2" placeholder="${esc(hint)}">${esc(value)}</textarea></label>`;
  const metrics=items=>`<div class="ch5-metrics">${items.map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('')}</div>`;
- function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({course:'AI교육의 이해 / 언플러그드AI교육',chapter:'인공지능 윤리',...state},null,2)],{type:'application/json'}));a.download='인공지능윤리_활동기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({course:'AI교육의 이해',chapter:'인공지능 윤리',...state},null,2)],{type:'application/json'}));a.download='인공지능윤리_활동기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  function shell(root,s,intro,html){root.innerHTML=`<div class="ch5-sheet"><h2>${esc(s.title)}</h2>${intro?`<p class="ch5-intro">${intro}</p>`:''}${html}<div class="ch5-footer"><p data-save-status>기록은 이 탭에 저장됩니다. 탭을 닫기 전에 내려받으세요.</p><button type="button" data-download>기록 내려받기</button></div></div>`;root.querySelector('[data-download]').onclick=download}
  function fields(root,d,after=()=>{}){root.querySelectorAll('[data-field]').forEach(e=>e.oninput=()=>{d[e.dataset.field]=e.value;save();after()})}
  function ethics(root,s){
